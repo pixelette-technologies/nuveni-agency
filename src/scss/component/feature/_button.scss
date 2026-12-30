@@ -1,0 +1,17 @@
+// Button variants. The filled look lives on the `.btn` primitive
+// (primitives/_controls.scss). Button.tsx renders `btn btn_${className}`, so
+// legacy `_primary` rules that restated fill/size/weight were overriding the
+// primitive and producing two different "primary" buttons (D2).
+//
+// `btn_primary` needs no rule — appearance comes from `.btn`.
+// `btn_primary-full` only adds full width.
+
+button {
+  // cursor and font-family are a legitimate global reset and stay.
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.btn_primary-full {
+  width: 100%;
+}

@@ -1,0 +1,303 @@
+// Shared shell for homepage sections 02, 03 and 05 (+ text-only 04).
+// Correction 20 Nov 2026: rectangular image/copy panels inspired by Social
+// Change — not overlay, not What We Do stage media. Alternating flip; one-shot
+// scroll entrance. Original graphics and narrative retained.
+// 26 Nov 2026: left copy matches locked-service hero typography; index/rule gone.
+
+@use "../serviceHeroCopy" as heroCopy;
+
+.homeScene {
+  --scene-reveal-dur: 720ms;
+  --scene-reveal-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --scene-reveal-x: 2.25rem;
+
+  display: grid;
+  // One column origin for every homepage band, including the flipped
+  // capabilities row. Flip only swaps which side holds the art.
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: stretch;
+  min-height: clamp(20rem, 16rem + 16vw, 28rem);
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--room-light);
+  container-type: inline-size;
+}
+
+@media (min-width: 992px) {
+  .homeScene--visual {
+    min-height: 650px;
+    height: 60dvh;
+    max-height: 800px;
+  }
+}
+
+.homeScene--flip .homeScene__art {
+  order: 1;
+}
+
+.homeScene--flip .homeScene__body {
+  order: 2;
+}
+
+// Default: copy left, art right (DOM order is art then body — reorder).
+.homeScene:not(.homeScene--flip) .homeScene__art {
+  order: 2;
+}
+
+.homeScene:not(.homeScene--flip) .homeScene__body {
+  order: 1;
+}
+
+.homeScene--capabilities {
+  background: var(--color-band);
+}
+
+.homeScene__art,
+.homeScene__body {
+  min-width: 0;
+  position: relative;
+}
+
+.homeScene__art {
+  z-index: 0;
+  min-height: clamp(16rem, 12rem + 18vw, 26rem);
+  overflow: hidden;
+  background: var(--room-warm, #f5ede7);
+}
+
+.homeScene__body {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.homeScene__body > .container_main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+}
+
+// 02 Activity + 05 Relevance: left copy was flush to the viewport — inset
+// to the site container edge. Art / backgrounds stay full-bleed in-column.
+.homeScene--activity .homeScene__body > .container_main,
+.homeScene--relevance .homeScene__body > .container_main {
+  padding-inline-start: max(20px, calc((100cqi - var(--container-wrap)) / 2));
+}
+
+.homeScene__inner {
+  display: flex;
+  align-items: center;
+  padding-block: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+}
+
+// --- Scroll entrance ------------------------------------------------------------
+
+.homeScene[data-motion="ready"][data-entered="false"] .homeScene__art,
+.homeScene[data-motion="ready"][data-entered="false"] .homeScene__body {
+  opacity: 0;
+  transition:
+    opacity var(--scene-reveal-dur) var(--scene-reveal-ease),
+    transform var(--scene-reveal-dur) var(--scene-reveal-ease);
+}
+
+.homeScene[data-motion="ready"][data-entered="false"]:not(.homeScene--flip)
+  .homeScene__body {
+  transform: translateX(calc(var(--scene-reveal-x) * -1));
+}
+
+.homeScene[data-motion="ready"][data-entered="false"]:not(.homeScene--flip)
+  .homeScene__art {
+  transform: translateX(var(--scene-reveal-x));
+}
+
+.homeScene[data-motion="ready"][data-entered="false"].homeScene--flip
+  .homeScene__art {
+  transform: translateX(calc(var(--scene-reveal-x) * -1));
+}
+
+.homeScene[data-motion="ready"][data-entered="false"].homeScene--flip
+  .homeScene__body {
+  transform: translateX(var(--scene-reveal-x));
+}
+
+.homeScene[data-motion="ready"][data-entered="true"] .homeScene__art,
+.homeScene[data-motion="ready"][data-entered="true"] .homeScene__body {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--scene-reveal-dur) var(--scene-reveal-ease),
+    transform var(--scene-reveal-dur) var(--scene-reveal-ease);
+}
+
+// --- The soft room (RoomBackdrop.tsx), behind section 03 -------------------
+
+.roomBackdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.room__stop--light {
+  stop-color: var(--room-light);
+}
+
+.room__stop--warm {
+  stop-color: var(--room-warm);
+}
+
+.room__window {
+  fill: var(--room-light);
+  opacity: 0.95;
+}
+
+.room__sill {
+  fill: var(--room-warm);
+}
+
+// --- The copy column ------------------------------------------------------------
+
+.editorialCopy {
+  max-width: 27rem;
+}
+
+.editorialCopy__eyebrow {
+  @include heroCopy.service-hero-eyebrow;
+}
+
+.editorialCopy__title {
+  @include heroCopy.service-hero-heading;
+}
+
+.editorialCopy__line {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .editorialCopy__line {
+    white-space: nowrap;
+  }
+}
+
+.editorialCopy__line--accent {
+  @include heroCopy.service-hero-heading-em;
+}
+
+.editorialCopy__lead {
+  @include heroCopy.service-hero-lead;
+  margin-bottom: 0.85rem;
+}
+
+.editorialCopy .textLink {
+  margin-top: 0.85rem;
+}
+
+.homeScene__copyStack {
+  max-width: 27rem;
+}
+
+.capabilitiesNames {
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: var(--color-body);
+  }
+
+  &__name {
+    font-weight: 600;
+  }
+
+  &__cadence {
+    font-size: 0.8125rem;
+    color: var(--color-muted, var(--color-body));
+  }
+}
+
+@media (max-width: 899px) {
+  .homeScene,
+  .homeScene--flip {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .homeScene__art,
+  .homeScene--flip .homeScene__art,
+  .homeScene:not(.homeScene--flip) .homeScene__art {
+    order: 1;
+    min-height: clamp(14rem, 42vw, 20rem);
+  }
+
+  .homeScene__body,
+  .homeScene--flip .homeScene__body,
+  .homeScene:not(.homeScene--flip) .homeScene__body {
+    order: 2;
+  }
+
+  .homeScene__inner {
+    padding-block: 1.5rem 2rem;
+  }
+
+  .homeScene__body > .container_main {
+    padding-inline: clamp(1.25rem, 4vw, 1.75rem);
+  }
+
+  .homeScene[data-motion="ready"][data-entered="false"] .homeScene__art,
+  .homeScene[data-motion="ready"][data-entered="false"] .homeScene__body,
+  .homeScene[data-motion="ready"][data-entered="false"].homeScene--flip
+    .homeScene__art,
+  .homeScene[data-motion="ready"][data-entered="false"].homeScene--flip
+    .homeScene__body {
+    transform: translateY(1.15rem);
+  }
+
+  .editorialCopy__line {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homeScene[data-motion="ready"][data-entered="false"] .homeScene__art,
+  .homeScene[data-motion="ready"][data-entered="false"] .homeScene__body {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+// Text-only bridge between illustrated bands — same left-copy type, tighter pad.
+.homeOneApproach {
+  padding-block: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+  background: var(--color-page);
+
+  .editorialCopy {
+    max-width: 40rem;
+  }
+
+  .editorialCopy__title {
+    max-width: 18em;
+  }
+
+  // The setup line is a full sentence, so it wraps. The accent stays its own line.
+  .editorialCopy__line {
+    white-space: normal;
+  }
+
+  .editorialCopy__lead {
+    max-width: 40rem;
+  }
+}

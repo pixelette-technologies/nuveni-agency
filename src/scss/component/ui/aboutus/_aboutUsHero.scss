@@ -1,0 +1,43 @@
+// The interior hero. 30 Sep 2026.
+//
+// A single column, no image. The headline is two authored lines — the
+// statement in near-black, the turn in brand italic — so each line is a block
+// span and the break falls where the brief puts it.
+// 27 Nov 2026: left copy metrics match locked-service hero (Paid Media).
+
+@use "../serviceHeroCopy" as heroCopy;
+
+.heroSectionAbout {
+  padding-block: var(--sec-y-sm);
+
+  & > .eyebrow {
+    @include heroCopy.service-hero-eyebrow;
+  }
+
+  & > .h1 {
+    @include heroCopy.service-hero-heading;
+  }
+
+  &__lead,
+  &__accent {
+    display: block;
+  }
+
+  &__lead {
+    color: var(--color-plum-ink);
+  }
+
+  &__accent {
+    @include heroCopy.service-hero-heading-em;
+    display: block;
+  }
+
+  & > .lead {
+    @include heroCopy.service-hero-lead;
+    max-width: 42ch;
+  }
+
+  & > .btn {
+    margin-top: 1.7rem;
+  }
+}

@@ -1,0 +1,414 @@
+// 03 — Architectural maquette. Layered transparent cutouts replace the
+// schematic SVG. First view: layered fade-in (forms → props → people).
+// Hover (fine pointer) then wakes a one-shot collaboration sequence; leave
+// reverses. Touch plays collaboration once after the entrance. Reduced
+// motion shows the settled composition statically. See MaquetteScene.tsx /
+// MaquetteSceneMotion. Interim transforms are small CSS nudges; multi-keyframe
+// travel is a follow-up pass.
+
+// Scene fills the rectangular art panel beside the copy.
+// Vertically centred in the band (not pinned to the floor).
+.maquetteScene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: clamp(0.75rem, 0.5rem + 1.5vw, 1.5rem);
+  box-sizing: border-box;
+}
+
+.maquetteScene__frame {
+  --maquette-reveal-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --maquette-reveal-dur: 720ms;
+
+  position: relative;
+  width: 100%;
+}
+
+.maquetteScene__stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.maquetteScene__layer {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  line-height: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  // Mustard cube cutout is squat vs the still — stretch to the measured
+  // content height without rewriting the PNG.
+  &.is-stretched img {
+    height: 100%;
+    object-fit: fill;
+  }
+}
+
+// --- Entrance reveal (forms → props → people), once on first view -----------
+
+@keyframes maquetteFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+// Armed before paint when motion is allowed — hide until the wave animation.
+.maquetteScene__frame.is-reveal-armed:not(.is-revealed) {
+  .maquette__part,
+  .maquette__person {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .maquetteScene__frame.is-revealed {
+    .maquette__wave1 {
+      animation: maquetteFadeIn var(--maquette-reveal-dur)
+        var(--maquette-reveal-ease) both;
+      animation-delay: 0ms;
+    }
+
+    .maquette__wave2 {
+      animation: maquetteFadeIn var(--maquette-reveal-dur)
+        var(--maquette-reveal-ease) both;
+      animation-delay: 700ms;
+    }
+
+    .maquette__wave3 {
+      animation: maquetteFadeIn 950ms var(--maquette-reveal-ease) both;
+      animation-delay: 1400ms;
+    }
+
+    // Soft cascade within each wave (left → right / props / people).
+    .maquette__burgundy {
+      animation-delay: 0ms;
+    }
+
+    .maquette__pink {
+      animation-delay: 120ms;
+    }
+
+    .maquette__creamCyl {
+      animation-delay: 180ms;
+    }
+
+    .maquette__mustard {
+      animation-delay: 240ms;
+    }
+
+    .maquette__blue {
+      animation-delay: 300ms;
+    }
+
+    .maquette__bridge {
+      animation-delay: 360ms;
+    }
+
+    .maquette__ladder {
+      animation-delay: 700ms;
+    }
+
+    .maquette__centreSphere {
+      animation-delay: 820ms;
+    }
+
+    .maquette__movingSphere {
+      animation-delay: 920ms;
+    }
+
+    .maquette__ladderPerson {
+      animation-delay: 1400ms;
+    }
+
+    .maquette__bridgePerson {
+      animation-delay: 1520ms;
+    }
+
+    .maquette__directorPerson {
+      animation-delay: 1620ms;
+    }
+
+    .maquette__tabletPerson {
+      animation-delay: 1720ms;
+    }
+
+    .maquette__spherePerson {
+      animation-delay: 1820ms;
+    }
+
+    .maquette__bluePerson {
+      animation-delay: 1920ms;
+    }
+  }
+}
+
+// --- Motion primitives -------------------------------------------------------
+
+.maquette__part,
+.maquette__person {
+  transform-origin: center bottom;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.45, 0.05, 0.25, 1);
+  transition-duration: 800ms;
+  transition-delay: 0ms;
+  will-change: transform;
+}
+
+// Forward sequence: staggered, deliberate, settles. No bounce / loop.
+@media (prefers-reduced-motion: no-preference) {
+  .maquetteScene__frame.is-active:not(.is-static) {
+    .maquette__pink {
+      transform: translateY(-8px);
+      transition-duration: 420ms;
+      transition-delay: 40ms;
+      transition-timing-function: cubic-bezier(0.33, 0.1, 0.25, 1);
+    }
+
+    .maquette__mustard {
+      transform: translateY(-5px);
+      transition-duration: 460ms;
+      transition-delay: 80ms;
+      transition-timing-function: cubic-bezier(0.33, 0.1, 0.25, 1);
+    }
+
+    .maquette__blue {
+      transform: translateX(-10px);
+      transition-duration: 520ms;
+      transition-delay: 60ms;
+      transition-timing-function: cubic-bezier(0.33, 0.1, 0.25, 1);
+    }
+
+    .maquette__bridge {
+      transform: translate(2px, -4px) rotate(var(--maquette-rotate, 0deg));
+      transition-duration: 560ms;
+      transition-delay: 120ms;
+      transition-timing-function: cubic-bezier(0.33, 0.1, 0.25, 1);
+    }
+
+    .maquette__ladderPerson {
+      transform: translate(6px, -16px);
+      transition-duration: 900ms;
+      transition-delay: 320ms;
+      transition-timing-function: cubic-bezier(0.4, 0.05, 0.2, 1);
+    }
+
+    .maquette__bridgePerson {
+      transform: translate(4px, -2px) rotate(-4deg);
+      transition-duration: 700ms;
+      transition-delay: 360ms;
+    }
+
+    .maquette__spherePerson {
+      transform: translate(-6px, -1px) rotate(3deg);
+      transition-duration: 720ms;
+      transition-delay: 400ms;
+    }
+
+    .maquette__directorPerson {
+      transform: translateY(-2px) rotate(-2deg);
+      transition-duration: 640ms;
+      transition-delay: 380ms;
+    }
+
+    .maquette__tabletPerson {
+      transform: translate(2px, -1px) rotate(2deg);
+      transition-duration: 620ms;
+      transition-delay: 420ms;
+    }
+
+    .maquette__bluePerson {
+      transform: translate(-8px, 1px) rotate(-3deg);
+      transition-duration: 780ms;
+      transition-delay: 300ms;
+    }
+
+    .maquette__movingSphere {
+      transform: translate(-28px, -1px);
+      transition-duration: 1000ms;
+      transition-delay: 820ms;
+      transition-timing-function: cubic-bezier(0.4, 0.05, 0.2, 1);
+    }
+
+    .maquette__centreSphere {
+      transform: translateY(-2px);
+      transition-duration: 500ms;
+      transition-delay: 200ms;
+    }
+
+    .maquette__burgundy {
+      transform: translateY(-1px);
+      transition-duration: 480ms;
+      transition-delay: 100ms;
+    }
+
+    .maquette__creamCyl {
+      transform: translateY(-1px);
+      transition-duration: 480ms;
+      transition-delay: 140ms;
+    }
+
+    .maquette__ladder {
+      transform: translate(1px, -2px);
+      transition-duration: 500ms;
+      transition-delay: 100ms;
+    }
+  }
+
+  // Return: unified shorter reverse, no stagger (mouse leave).
+  .maquetteScene__frame.is-returning:not(.is-static) {
+    .maquette__part,
+    .maquette__person {
+      transition-duration: 780ms;
+      transition-delay: 0ms;
+      transition-timing-function: cubic-bezier(0.4, 0.05, 0.3, 1);
+    }
+  }
+}
+
+// Reduced motion / static: show settled composition without animating in.
+.maquetteScene__frame.is-static {
+  .maquette__part,
+  .maquette__person {
+    transition: none !important;
+  }
+
+  .maquette__pink {
+    transform: translateY(-8px);
+  }
+
+  .maquette__mustard {
+    transform: translateY(-5px);
+  }
+
+  .maquette__blue {
+    transform: translateX(-10px);
+  }
+
+  .maquette__bridge {
+    transform: translate(2px, -4px) rotate(var(--maquette-rotate, 0deg));
+  }
+
+  .maquette__ladderPerson {
+    transform: translate(6px, -16px);
+  }
+
+  .maquette__bridgePerson {
+    transform: translate(4px, -2px) rotate(-4deg);
+  }
+
+  .maquette__spherePerson {
+    transform: translate(-6px, -1px) rotate(3deg);
+  }
+
+  .maquette__directorPerson {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+
+  .maquette__tabletPerson {
+    transform: translate(2px, -1px) rotate(2deg);
+  }
+
+  .maquette__bluePerson {
+    transform: translate(-8px, 1px) rotate(-3deg);
+  }
+
+  .maquette__movingSphere {
+    transform: translate(-28px, -1px);
+  }
+
+  .maquette__centreSphere {
+    transform: translateY(-2px);
+  }
+}
+
+// --- Phone: full scene fits the art row (no sideways scroll / clip) ------------
+
+@media (max-width: 899px) {
+  .homeScene--capabilities .homeScene__art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 16rem;
+    overflow: hidden;
+  }
+
+  .homeScene--capabilities .roomBackdrop {
+    width: 100%;
+  }
+
+  .maquetteScene {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 100%;
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .maquetteScene__frame {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  // Smaller movement distances on narrow viewports.
+  .maquetteScene__frame.is-active:not(.is-static) {
+    .maquette__pink {
+      transform: translateY(-5px);
+    }
+
+    .maquette__mustard {
+      transform: translateY(-3px);
+    }
+
+    .maquette__blue {
+      transform: translateX(-6px);
+    }
+
+    .maquette__ladderPerson {
+      transform: translate(4px, -10px);
+    }
+
+    .maquette__movingSphere {
+      transform: translate(-16px, -1px);
+    }
+
+    .maquette__bluePerson {
+      transform: translate(-5px, 1px) rotate(-2deg);
+    }
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .maquetteScene__frame.is-static {
+    .maquette__pink {
+      transform: translateY(-5px);
+    }
+
+    .maquette__mustard {
+      transform: translateY(-3px);
+    }
+
+    .maquette__blue {
+      transform: translateX(-6px);
+    }
+
+    .maquette__ladderPerson {
+      transform: translate(4px, -10px);
+    }
+
+    .maquette__movingSphere {
+      transform: translate(-16px, -1px);
+    }
+  }
+}

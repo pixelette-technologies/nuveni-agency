@@ -1,0 +1,50 @@
+// Legal pages — /cookie-policy, /privacy, and related.
+//
+// The hero is the interior anatomy (.wash-left) and the body is .prose.
+// 27 Nov 2026: left copy matches locked-service hero typography (Paid Media).
+
+@use "../ui/serviceHeroCopy" as heroCopy;
+
+.legalHero {
+  padding-block: var(--sec-y-sm);
+  max-width: 34rem;
+
+  & > .eyebrow {
+    @include heroCopy.service-hero-eyebrow;
+  }
+
+  & > .h1p,
+  & > .h1 {
+    @include heroCopy.service-hero-heading;
+  }
+
+  & > .h1p em,
+  & > .h1 em {
+    @include heroCopy.service-hero-heading-em;
+  }
+
+  & > .lead {
+    @include heroCopy.service-hero-lead;
+    max-width: 42ch;
+  }
+
+  & > .small {
+    display: block;
+    margin-top: 1rem;
+    max-width: 42ch;
+  }
+}
+
+// One reading column, narrower than the wrap: a legal page is read top to
+// bottom, and a 1160px line is where people lose their place. 46rem holds the
+// .prose body near its comfortable measure.
+.legalBody {
+  max-width: 46rem;
+  padding-block: var(--sec-y-sm) var(--sec-y);
+
+  // .prose opens every heading with a 2rem top margin, which is right between
+  // sections and wrong at the very top of the column.
+  & > :first-child {
+    margin-top: 0;
+  }
+}

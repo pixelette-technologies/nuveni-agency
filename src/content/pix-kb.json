@@ -1,0 +1,89 @@
+{
+  "builtFrom": "Nuveni Agency published copy for the 2027 information architecture.",
+  "counts": {
+    "pages": 10,
+    "faqs": 3,
+    "pointers": 0,
+    "sections": 8
+  },
+  "docs": [
+    {
+      "kind": "page",
+      "title": "Nuveni Agency | A strategy-led marketing and launch agency built for measurable impact",
+      "text": "We cut through AI-generated noise with commercial Go-To-Market strategy, AI visibility, and accountable specialist delivery.",
+      "path": "/"
+    },
+    {
+      "kind": "page",
+      "title": "Services | Nuveni Agency",
+      "text": "Two fixed-scope entry offers, then five capabilities built around the commercial launch: Go-To-Market and Launch Strategy Sprint, and the 2027 Marketing and AI Visibility Audit.",
+      "path": "/services"
+    },
+    {
+      "kind": "page",
+      "title": "Work & Demos | Nuveni Agency",
+      "text": "Because client strategies and live commercial data are confidential, we do not publish generic PDF case studies. Book a 20-minute private walkthrough to see working frameworks and diagnostics live.",
+      "path": "/work"
+    },
+    {
+      "kind": "page",
+      "title": "Private Demo | Nuveni Agency",
+      "text": "Book a 20-minute private walkthrough of the Nuveni Agency demo suite, including the AI visibility audit and launch strategy blueprint.",
+      "path": "/demo"
+    },
+    {
+      "kind": "page",
+      "title": "Sectors | Nuveni Agency",
+      "text": "Every market has its own challenges. We adapt launch and marketing strategy around commercial, consumer wellbeing, technology, property, education, retail and third-sector audiences.",
+      "path": "/sectors"
+    },
+    {
+      "kind": "page",
+      "title": "About | Nuveni Agency",
+      "text": "Nuveni Agency assembles the team around the brief, not around a fixed org chart. Founder-led launch marketing with a curated bench of specialists.",
+      "path": "/about"
+    },
+    {
+      "kind": "page",
+      "title": "Contact | Nuveni Agency",
+      "text": "Tell us what you want to launch or fix. New product launches, AI visibility audits and ongoing strategy support start in the same place.",
+      "path": "/contact"
+    },
+    {
+      "kind": "page",
+      "title": "Privacy Statement | Nuveni Agency",
+      "text": "How Nuveni Agency collects, uses, shares and protects personal information, and the rights you have over it.",
+      "path": "/privacy"
+    },
+    {
+      "kind": "page",
+      "title": "Cookie Policy | Nuveni Agency",
+      "text": "How Nuveni Agency uses cookies and similar technologies, and how to change your choice.",
+      "path": "/cookie-policy"
+    },
+    {
+      "kind": "page",
+      "title": "Accessibility | Nuveni Agency",
+      "text": "We want everyone visiting Nuveni Agency to be able to explore our services, find the information they need and get in touch without unnecessary barriers.",
+      "path": "/accessibility"
+    },
+    {
+      "kind": "faq",
+      "title": "Do I need to know which service I need?",
+      "text": "No. Tell us what you are trying to launch or fix. The first conversation is there to find whether a sprint, an audit or ongoing support is the right fit.",
+      "path": "/contact"
+    },
+    {
+      "kind": "faq",
+      "title": "Can I book a private demo instead?",
+      "text": "Yes. Client strategies stay confidential, so the working frameworks are shown live. Use Book a Private Demo if you want that walkthrough.",
+      "path": "/contact"
+    },
+    {
+      "kind": "faq",
+      "title": "Where is the company registered?",
+      "text": "Legal name, company number and registered address remain TBD placeholders until those facts are supplied.",
+      "path": "/contact"
+    }
+  ]
+}

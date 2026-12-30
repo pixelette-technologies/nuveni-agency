@@ -1,0 +1,101 @@
+{
+  "_about": "Marketing ask-phrasings. Each entry's answer.path/answer.title must match an existing page or faq doc's path+title in pix-kb.json exactly (pix-agent's build.mjs fails the build otherwise). No answer text lives here — see build.mjs: text is always copied from the matched doc, never retyped.",
+  "entries": [
+    {
+      "ask": [
+        "What does Nuveni Agency do?",
+        "What services do you offer?",
+        "What can you help with?"
+      ],
+      "answer": {
+        "path": "/services",
+        "title": "Services | Nuveni Agency"
+      }
+    },
+    {
+      "ask": [
+        "About Nuveni Agency",
+        "Who are you",
+        "Tell me about your company"
+      ],
+      "answer": {
+        "path": "/about",
+        "title": "About | Nuveni Agency"
+      }
+    },
+    {
+      "ask": [
+        "How do I get in touch?",
+        "How can I contact you?",
+        "How do I reach the team?"
+      ],
+      "answer": {
+        "path": "/contact",
+        "title": "Contact | Nuveni Agency"
+      }
+    },
+    {
+      "ask": [
+        "What sectors do you work with?",
+        "Which markets do you support?",
+        "Do you work with my sector?"
+      ],
+      "answer": {
+        "path": "/sectors",
+        "title": "Sectors | Nuveni Agency"
+      }
+    },
+    {
+      "ask": [
+        "Can you show me launch work?",
+        "Do you have case studies?",
+        "What work have you delivered?"
+      ],
+      "answer": {
+        "path": "/work",
+        "title": "Work & Demos | Nuveni Agency"
+      }
+    },
+    {
+      "ask": [
+        "What happens to my data?",
+        "Do you use automated decision making?",
+        "Is my information used to profile me?"
+      ],
+      "answer": {
+        "path": "/privacy",
+        "title": "Privacy Statement | Nuveni Agency"
+      }
+    },
+    {
+      "ask": [
+        "Do I need to know which service I need before I contact you?",
+        "I'm not sure what I need, can I still get in touch?"
+      ],
+      "answer": {
+        "path": "/contact",
+        "title": "Do I need to know which service I need?"
+      }
+    },
+    {
+      "ask": [
+        "Can I book a private demo instead?",
+        "How do I see a walkthrough?"
+      ],
+      "answer": {
+        "path": "/contact",
+        "title": "Can I book a private demo instead?"
+      }
+    },
+    {
+      "ask": [
+        "Where is the company registered?",
+        "What is the company number?"
+      ],
+      "answer": {
+        "path": "/contact",
+        "title": "Where is the company registered?"
+      }
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+// =====================================================================
+// Design tokens.
+//
+// Two layers, and the boundary between them matters more than any single
+// value in the file.
+//
+//   BRAND LAYER   The colour block and the signature device. The only
+//                 part that differs per company. Signed off by eye on
+//                 palette compare (retired HTML, 1 September 2026): the
+//                 faithful rotation, not the softened alternative.
+//
+//   COMMON LAYER  Everything else — container, type scale, geometry,
+//                 section rhythm, type roles. Group property, taken
+//                 verbatim from the playbook's Appendix E. Do NOT
+//                 re-derive these from the pattern guide: two independent
+//                 derivations will not agree, and the divergence only
+//                 becomes visible when two sibling sites are open side by
+//                 side, long after both have shipped.
+//
+// Every token is named for the job it does, never for how light it is.
+// A brand-signal that is barred from text survives a redesign; a
+// brand-light gets misused within a week.
+// =====================================================================
+
+:root {
+  // ===================================================================
+  // BRAND LAYER — Nuveni Agency
+  // Handover palette. Existing token names stay as aliases so call sites
+  // keep working; the spec names are declared beside them.
+  // ===================================================================
+
+  --color-primary: #b80f56;
+  --color-primary-hover: #960c46;
+  --color-anchor-dark: #2c0714;
+  --color-canvas: #fbf6f5;
+  --color-surface-white: #ffffff;
+  --color-accent-wash: #f2d7df;
+  --color-text-primary: #1e1014;
+  --color-text-secondary: #4a3a3f;
+  --color-text-inverse: #fbf6f5;
+  --color-border-subtle: #e6d8dc;
+
+  --color-brand: var(--color-primary);
+  --color-brand-hover: var(--color-primary-hover);
+
+  --color-brand-signal: #b80f56;
+
+  --color-brand-wash: var(--color-accent-wash);
+  --color-brand-tint: #f2d7df;
+
+  --color-ink: var(--color-text-primary);
+  --color-body: var(--color-text-secondary);
+  --color-muted: #4a3a3f;
+  --color-soft: #4a3a3f;
+
+  --color-page: var(--color-surface-white);
+  --color-band: var(--color-canvas);
+
+  --color-line: var(--color-border-subtle);
+  --color-line-card: #e6d8dc;
+  --color-line-pill: #e6d8dc;
+  --color-line-strong: #d4c4c8;
+  // NOTE: --color-line-strong at 1.56:1 on white is below the 3:1 non-text
+  // threshold in WCAG 1.4.11. That fault is INHERITED — the guide identifies
+  // its outline button by this border alone and the value is identical
+  // across every group site. Do not fix it here: fixing it on one site forks
+  // the group design system. It is raised with the guide's author as a
+  // shared-layer change and badged as inherited on the comparison page.
+  //
+  // Form controls (A6, 25 Nov 2026): a darkened brand-family border for
+  // inputs/selects/textarea only. ≥3:1 on white; ≥1px. Does not retoken the
+  // inherited --color-line-strong used elsewhere.
+  --color-control-border: #8f5f70;
+
+  --color-footer-bg: var(--color-anchor-dark);
+  --color-footer-line: #4a1a2a;
+  --color-footer-body: #fbf6f5;
+  --color-footer-muted: #f2d7df;
+  --color-footer-pill: #4a1b2a;
+  --color-footer-eyebrow: #f2d7df;
+
+  --color-panel-a: #2c0714;
+  --color-panel-b: #1e1014;
+  --color-panel-border: #4a1a2a;
+  --color-panel-text: #fbf6f5;
+  --color-panel-muted: #f2d7df;
+  --color-panel-btn-text: #fbf6f5;
+  --color-panel-btn-border: #b80f56;
+
+  // --- Semantic ---------------------------------------------------------
+  // Both values were already in the repository.
+  --color-ok: #1e7e34; // 4.83 on white
+  --color-danger: #c0392b; // 5.06 on white
+
+  // --- Sector tones, 23 Sep 2026 ----------------------------------------
+  // EIGHT HUES THAT ARE NOT THE BRAND, AND THE ONLY ONES ON THE SITE. They
+  // exist for the Who we help grid on the home page, where each sector's
+  // icon sits on a differently tinted chip so eight cards can be scanned by
+  // colour as well as by word. From a supplied design; not our invention.
+  //
+  // THEY LIVE HERE RATHER THAN SCOPED TO _dynamicMarket.scss, and that is a
+  // reversal worth stating. Scoping them the way _reveal.scss scopes its
+  // timing would have kept the palette from growing — but the token gate
+  // (scripts/lint-legacy-tokens.mjs) fails the build on a hex literal
+  // anywhere in src/, and it is right to: the whole point is that one file
+  // answers "what colours does this site use". A scoped palette that the
+  // gate cannot see is exactly the thing the gate was written to prevent.
+  //
+  // THE RULE THAT KEEPS THEM FROM SPREADING is therefore social and is
+  // written here instead: these eight pairs are for the sector grid. A
+  // component that wants "a bit of colour" takes the brand or it takes
+  // nothing. If a second section ever needs them, that is the moment to ask
+  // whether the site is still two-tone, not the moment to reuse --tone-teal.
+  //
+  // Every -mark is a mid-dark saturated hue and every -tint a near-white of
+  // the same hue, so each mark clears 3:1 on its own chip with room over.
+  // The marks are non-text but they are the only thing in the chip and are
+  // read as information, so they are held to the non-text threshold rather
+  // than waved through as decoration. No -mark is ever set on type.
+  --tone-violet-tint: #eeebfb;
+  --tone-violet-mark: #5b46b8; // 5.94 on its tint
+  --tone-rose-tint: #fbe9f0;
+  --tone-rose-mark: #b02a5e; // 5.40
+  --tone-green-tint: #e6f4ea;
+  --tone-green-mark: #24774a; // 4.85
+  --tone-pink-tint: #fdeaf3;
+  --tone-pink-mark: #bd2f78; // 4.75
+  --tone-amber-tint: #fbf0e0;
+  --tone-amber-mark: #8f6316; // 4.70
+  --tone-blue-tint: #e7f0fb;
+  --tone-blue-mark: #1f5fa8; // 5.60
+  --tone-indigo-tint: #eaeafa;
+  --tone-indigo-mark: #4a45ab; // 6.46
+  --tone-teal-tint: #e2f3f2;
+  --tone-teal-mark: #15746f; // 4.88
+
+  // --- Illustration palettes, 28 Sep 2026 -------------------------------
+  // THE SECOND TIME THE SITE HAS STOPPED BEING TWO-TONE, and it was asked
+  // for in so many words. The approved home page reference (sections 01-04)
+  // deliberately pairs the UI colour with MULTICOLOURED VISUAL
+  // METAPHORS: a blue-violet-pink-orange signal, rainbow Post-its, and the
+  // architectural maquette. The brief is explicit
+  // that the UI stays pink and burgundy and the illustrated OBJECTS may not.
+  //
+  // So the same social rule as the sector tones above, stated more strongly:
+  // THESE ARE FOR ILLUSTRATIONS ONLY. No text, no control, no border, no
+  // band. Each group belongs to one section and is named for its object, so
+  // a stray use reads as wrong on sight (a button in --maquette-mustard).
+  //
+  // They live here, not in the section partials, for the same reason the
+  // sector tones do: the token gate is right that one file answers "what
+  // colours does this site use".
+  //
+  // It also REVERSES one decision from earlier today. The Living Signal was
+  // translated into the brand's wine and crimson; the brief now says its
+  // broader colour treatment was the approved one, and not to recolour it.
+
+  // 01 Hero: the Living Signal. Upper wing blue to violet, lower wing violet
+  // to magenta, a warm band, and a lit point where everything arrives.
+  --signal-deep: #1f3fb4;
+  --signal-blue: #3a6ff0;
+  --signal-violet: #8a45ee;
+  --signal-magenta: #e7359d;
+  --signal-orange: #ff7a3c;
+  --signal-spark: #fff3e4;
+  --signal-haze: #eeebfb; // the pale lavender behind the wings
+  --signal-wash: #fde4ee; // the warm bloom around the lit point
+
+  // 02: the Post-its. A face and a shade each; the shade is the curl and
+  // the lower edge. Pink is present and does NOT dominate: this is noise.
+  --note-pink: #ff8cc2;
+  --note-pink-shade: #ef67a6;
+  --note-rose: #f9c6d8;
+  --note-rose-shade: #eea6c0;
+  --note-yellow: #fbe86c;
+  --note-yellow-shade: #efd343;
+  --note-orange: #ffa55e;
+  --note-orange-shade: #f2873a;
+  --note-blue: #86d3f3;
+  --note-blue-shade: #5ab8e2;
+  --note-green: #bde57e;
+  --note-green-shade: #98cf55;
+  --note-ink: #1d1a1b; // the marker. The only "text" colour here, and it
+  // is drawn lettering on an illustration, never UI copy.
+
+  // 02 and 03: the soft room behind the objects.
+  --room-warm: #f5ede7;
+  --room-light: #fffaf6;
+
+  // 03: the architectural maquette. Premium plaster / paperboard forms and
+  // editorial miniature figures (replacing the former brick scene). Colours
+  // follow the approved maquette brief and sit with the homepage room tones.
+  --maquette-burgundy: #4b1635;
+  --maquette-burgundy-lit: #6a2a4a;
+  --maquette-burgundy-shade: #351024;
+  --maquette-pink: #d63d7c;
+  --maquette-pink-lit: #e56a9a;
+  --maquette-pink-shade: #a82e5f;
+  --maquette-mustard: #c9952e;
+  --maquette-mustard-lit: #dbb04a;
+  --maquette-mustard-shade: #9a7120;
+  --maquette-blue: #3f6ecc;
+  --maquette-blue-lit: #5a86d8;
+  --maquette-blue-shade: #2d5299;
+  --maquette-cream: #f7efe6;
+  --maquette-cream-lit: #fffaf4;
+  --maquette-cream-shade: #e2d5c6;
+  --maquette-ink: #24181f;
+  --maquette-brass: #d4a044;
+  --maquette-brass-lit: #e8c078;
+  --maquette-brass-shade: #a6782e;
+  --maquette-shirt: #f4f0ea;
+  --maquette-khaki: #b8a078;
+  --maquette-olive: #6e7358;
+  --maquette-navy: #2c3a5a;
+  --maquette-suit: #2a2430;
+  --maquette-rust: #b85a3a;
+  --maquette-slate: #3b4150;
+
+  // 03: editorial miniature figures (architectural-model style).
+  --figure-skin-light: #e8c4a8;
+  --figure-skin-warm: #c9956c;
+  --figure-skin-brown: #9a6848;
+  --figure-skin-deep: #5c3a28;
+  --figure-hair: #1f1b1d;
+  --figure-hair-grey: #8a8480;
+  --figure-hair-dark: #2a1f1c;
+
+  // Illustration accent retained from an earlier homepage composition.
+  // The approved reference uses this magenta rather than a brand token.
+  --duck-pink-light: #ff9ad4;
+  --duck-pink: #ff3aae;
+  --duck-pink-shade: #cc1482;
+  --duck-yellow-light: #fff4a6;
+  --duck-yellow: #ffd735;
+  --duck-yellow-shade: #efa312;
+  --duck-beak: #ff7b18;
+  --duck-beak-shade: #de4f08;
+  --sky-top: #9fd2f3;
+  --sky-cloud: #ffffff;
+  --water-light: #eaf6fd;
+  --water-mid: #9fd1f1;
+  --water-deep: #3e9be3;
+  --water-glint: #ffffff;
+
+  // --- Strategy & Positioning diagnostic, 30 Sep 2026 -------------------
+  // Specified by hex in the final diagnostic brief, and FOR /strategy-positioning
+  // ONLY — the same social rule as the sector tones. The rest of the site
+  // stays on --color-brand and --color-ink.
+  //
+  // 30 Sep 2026, later: WIDENED, by instruction, to the specialist service
+  // pages (Demand & Performance and Search & Authority), whose brief names
+  // the same four values as their colour hierarchy. Still not site-wide: a
+  // page outside those two sets takes the brand or nothing.
+  //
+  // 30 Sep 2026: also /aboutus, whose final brief names burgundy, pink and
+  // near-black by the same hex values.
+  //
+  // --color-pink measures 4.36 on white: large text (24px+), markers and
+  // selected states only. Small pink text takes --color-pink-text, the same
+  // hue held 4 points darker so it clears 4.5.
+  --color-plum-ink: var(--color-text-primary);
+  --color-burgundy: var(--color-primary);
+  --color-pink: var(--color-primary);
+  --color-pink-text: var(--color-primary-hover);
+
+  // --- Growth Intelligence view, 30 Sep 2026 ----------------------------
+  // The Marketing Analytics & Measurement brief uses the same four values
+  // above as its hierarchy (so the widening above extends to that page too),
+  // plus "restrained neutral tones" for its illustrative charts. These two
+  // are the ring's third and fourth steps after burgundy and pink, FOR THE
+  // GROWTH INTELLIGENCE VIEW ONLY. Neither carries text and both fall under
+  // 3:1 on white, so every mark drawn in them has its label and value printed
+  // beside it (see _growthIntelligence.scss).
+  --color-chart-neutral: #a8949b; // 2.77 — warm grey, the ring's third step
+  --color-chart-blush: #f0b8cf; //  1.64 — blush, the ring's fourth step
+
+  // --- Paid Media campaign artwork, 23 Nov 2026 -------------------------
+  // Hypothetical Creative A/B ads on /services/ads_ppc only. These hues are
+  // the locked campaign palette and must not be used for website chrome.
+  // The page UI stays on plum, crimson and cream.
+  --color-campaign-blue: #223fc7;
+  --color-campaign-blue-deep: #111c7f;
+  --color-campaign-yellow: #edff73;
+  --color-campaign-coral: #fb896d;
+  --color-campaign-coral-hot: #ff9679;
+  --color-campaign-coral-deep: #ed876a;
+  --color-campaign-coral-soft: #ffb0a0;
+
+  // --- Signature device -------------------------------------------------
+  // Signal-capped section rules: a short segment of the marking tone on a
+  // section's top hairline, and the same segment on the leading edge of
+  // feature cards. It marks a section OPENING, not every band.
+  // Exactly one mannerism. Do not add a second.
+  --sig-cap-width: 40px;
+  --sig-cap-height: 3px;
+
+  // Shadow tint. Warm, to sit with the dark family rather than the guide's
+  // cool original. The three shadows themselves are common-layer.
+  --shadow-tint: 44 7 20;
+
+  // ===================================================================
+  // COMMON LAYER — group property, Appendix E verbatim
+  // ===================================================================
+
+  // --- Container --------------------------------------------------------
+  // 1160px maximum, 20px gutters. Nothing on the site is wider.
+  --container-wrap: 1160px;
+
+  // --- Fluid type scale -------------------------------------------------
+  // Interpolated between 390px and 1440px, the two widths the pattern guide
+  // is drawn at, so both endpoints land exactly on spec.
+  --fs-h1: clamp(2.25rem, 1.6rem + 2.6667vw, 4rem); //  36 -> 64
+  --fs-h1p: clamp(1.9375rem, 1.45rem + 2vw, 3.25rem); //  31 -> 52
+  --fs-h2: clamp(1.75rem, 1.425rem + 1.3333vw, 2.625rem); //  28 -> 42
+  --fs-h3: clamp(1.375rem, 1.3054rem + 0.2857vw, 1.5625rem); //  22 -> 25
+  --fs-h4: 1.125rem; //  18, flat
+  --fs-lead: clamp(1.0625rem, 0.9929rem + 0.2857vw, 1.25rem); //  17 -> 20
+  --fs-body: 1rem; //  16, flat
+
+  // --fs-h1p is the interior-page hero variant and drives every service,
+  // category and article route, so it has more call sites than anything else.
+  //
+  // --fs-body is flat at 16px DELIBERATELY. Below 16px, iOS zooms the
+  // viewport on input focus. Do not make it fluid.
+
+  // --- Section rhythm ---------------------------------------------------
+  --sec-y: clamp(3.5rem, 2.5714rem + 3.8095vw, 6rem); //  56 -> 96
+  --sec-y-sm: clamp(2.5rem, 2.0357rem + 1.9048vw, 4rem); //  40 -> 64
+  --header-h: clamp(4rem, 3.6288rem + 1.5238vw, 5rem); //  64 -> 80
+  // The home page's first four bands (hero, 02-04) each fill the screen
+  // BELOW the sticky header: the viewport less the header bar and its 1px
+  // bottom rule (.site-header in _navbar.scss). 29 Sep 2026, on instruction.
+  --home-band-h: calc(100dvh - var(--header-h) - 1px);
+
+  // --- Geometry ---------------------------------------------------------
+  // Cards are noticeably rounder than controls; that contrast is part of
+  // the look and is not ours to retune.
+  --radius-btn: 4px;
+  --radius-tile: 4px;
+  --radius-card: 12px;
+
+  // Three shadows only, used sparingly. The register is flat, so a shadow
+  // is an exception. Hover changes BORDER COLOUR ONLY — no lift, no shadow
+  // change, no scale. That is the rule most often broken by reflex.
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-tint) / 0.05);
+  --shadow-card: 0 1px 2px rgb(var(--shadow-tint) / 0.05), 0 10px 28px -16px rgb(var(--shadow-tint) / 0.18);
+  --shadow-raised: 0 24px 64px -24px rgb(var(--shadow-tint) / 0.28);
+
+  // --- Type roles -------------------------------------------------------
+  // Display is Manrope at WEIGHT 400 at every width, not the guide's
+  // drawn 300: the light cut read as too fragile at desktop sizes, and that
+  // by-eye call was made and signed off during the Certified conversion.
+  // If the weight ever changes again, change it everywhere at once.
+  //
+  // The families arrive from next/font/google in app/layout.tsx, which
+  // self-hosts them; the --font-*-src variables are what it defines.
+  --font-display: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  // Handwriting, 28 Sep 2026. Illustration lettering only; see layout.tsx.
+  --font-hand: var(--font-caveat), "Segoe Print", "Bradley Hand", cursive;
+}

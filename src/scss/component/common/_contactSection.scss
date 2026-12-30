@@ -1,0 +1,103 @@
+// The closing section, on every page that has one.
+//
+// D5. The ground was bg_tertiary, which is the band token reached through a
+// legacy alias; it takes .band-closing from the primitives instead, which is
+// the same ground plus the hairline that separates a closing band from the
+// section above it.
+//
+// 27 Nov 2026: left copy matches locked-service hero typography (Paid Media).
+
+@use "../ui/serviceHeroCopy" as heroCopy;
+
+.contactUsSection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+
+  &.contactUsSection--start {
+    align-items: flex-start;
+  }
+  padding-block: var(--sec-y);
+
+  & > section {
+    flex: 1 1 24rem;
+    min-width: 0;
+
+    & > .eyebrow {
+      @include heroCopy.service-hero-eyebrow;
+    }
+
+    & > :is(h1, h2) {
+      @include heroCopy.service-hero-heading;
+      margin-bottom: 0;
+
+      & > em,
+      & > span {
+        @include heroCopy.service-hero-heading-em;
+      }
+    }
+
+    & > .lead {
+      @include heroCopy.service-hero-lead;
+      max-width: 42ch;
+      margin-bottom: 0;
+    }
+
+    & > .small {
+      display: block;
+      margin-top: 1rem;
+      max-width: 42ch;
+    }
+
+    & > div {
+      margin-top: 1rem;
+
+      & > * {
+        &:not(:last-child) {
+          margin-bottom: 0.5rem;
+        }
+      }
+
+      & > blockquote {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        padding: 1.5rem;
+        background: var(--color-page);
+        border: 1px solid var(--color-line-card);
+        border-radius: var(--radius-card);
+
+        & > section {
+          flex: 0 0 auto;
+          color: var(--color-brand);
+
+          & > svg {
+            height: 1.5rem;
+            width: 1.65625rem;
+          }
+        }
+
+        & > div {
+          min-width: 0;
+
+          & > p:first-child {
+            margin-bottom: 0.25rem;
+          }
+        }
+      }
+    }
+  }
+
+  & > div {
+    flex: 1 1 20rem;
+    min-width: 0;
+  }
+}
+
+// The brief's secondary CTA in the closing block. The primary is the form
+// beside it, so this is the only control the copy column carries.
+.contactUsSection__cta {
+  display: inline-flex;
+  margin-top: 1.7rem;
+}

@@ -1,0 +1,27 @@
+// D8. The legacy color_* utilities are gone — all nine of them, at zero call
+// sites. Colour now lives with the component that needs it, which is what
+// makes a palette change one edit to _tokens.scss.
+//
+// This one rule stays global on purpose. It is a reset, not a colour rule, and
+// every primitive that needs an underline — .link, .prose a — is a class and
+// outranks it. Do NOT add the guide's global coloured link rule here: it would
+// turn the navigation, breadcrumbs and footer brand-coloured.
+a {
+  text-decoration: none;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.text_align_center {
+  text-align: center;
+}
+
+.font_family_glory {
+  font-family: var(--font-display);
+}
+
+.lowercase {
+  text-transform: lowercase;
+}

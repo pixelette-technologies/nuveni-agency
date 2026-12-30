@@ -1,0 +1,6 @@
+// D8. The legacy bg_* utilities are gone — all nine of them, at zero call
+// sites. Section grounds come from the primitives (.band-alt, .band-closing,
+// .wash, .wash-left) or from the component's own partial.
+//
+// This file is kept as a placeholder rather than deleted so the @forward chain
+// in _index.scss stays stable; it takes the next genuinely global utility.
