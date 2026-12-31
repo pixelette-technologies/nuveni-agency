@@ -79,9 +79,9 @@ const PaidMediaHero = () => {
       <div className='container_main ppcHero__inner'>
         <div className='ppcHero__copy'>
           <p className='ppcHero__eyebrow'>{hero.eyebrow}</p>
-          <h2 id='ppc-hero-heading' className='ppcHero__heading'>
+          <h1 id='ppc-hero-heading' className='ppcHero__heading'>
             {hero.headingLead} <em>{hero.headingEmphasis}</em>
-          </h2>
+          </h1>
           <p className='ppcHero__lead'>{hero.lead}</p>
         </div>
 

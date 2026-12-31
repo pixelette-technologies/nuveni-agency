@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { siteConfig } from "@/config/site";
+import { isPlaceholderEmail, siteConfig } from "@/config/site";
 import { publicNoticeVersion } from "@/data/legal";
 import { validateContactPayload, type GovernedContactSubmission } from "@/lib/contactContract";
 import { DurableContactDeliveryControl, sendWithBoundedRetry } from "@/lib/contactDeliveryControl";
@@ -37,7 +37,9 @@ function providerConfiguration() {
   if (
     !resendReady ||
     !to ||
+    isPlaceholderEmail(to) ||
     !from ||
+    isPlaceholderEmail(from) ||
     !noticeVersion ||
     !rateLimitSecret ||
     !consentText ||
@@ -117,7 +119,7 @@ async function handleLocalEnquiry(req: Request) {
   localEnquiries.push(validation.value);
   await saveContactSubmission(
     validation.value,
-    "I agree that Nuveni Agency may use the details above to respond to my enquiry."
+    `I agree that ${siteConfig.agencyName} may use the details above to respond to my enquiry.`
   );
   return NextResponse.json({
     ok: true,
@@ -188,7 +190,7 @@ function buildEmailHtml(opts: {
     <tr><td align="center">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px; width:100%; font-family:Helvetica,Arial,sans-serif;">
         <tr><td style="background-color:${emailPalette.headerBg}; border-radius:16px 16px 0 0; padding:34px 32px; text-align:center;">
-          <p style="margin:0; color:${emailPalette.heading}; font-size:22px; letter-spacing:0.04em;">Nuveni Agency</p>
+          <p style="margin:0; color:${emailPalette.heading}; font-size:22px; letter-spacing:0.04em;">${siteConfig.agencyName}</p>
         </td></tr>
         <tr><td style="background-color:${emailPalette.cardBg}; padding:34px 32px;">
           <span style="display:inline-block; background-color:${emailPalette.pillBg}; color:${emailPalette.pillText}; font-size:11px; font-weight:700; letter-spacing:1.5px; padding:7px 14px; border-radius:999px; text-transform:uppercase;">New Enquiry</span>
@@ -296,7 +298,7 @@ export async function POST(req: Request) {
       from: configuration.from,
       to: configuration.to,
       replyTo: submission.email,
-      subject: `New Project Enquiry from ${name} - Nuveni Agency`,
+      subject: `New Project Enquiry from ${name} - ${siteConfig.agencyName}`,
       text: buildTextMessage(submission, name, date, submissionId),
       html: buildEmailHtml({
         name,

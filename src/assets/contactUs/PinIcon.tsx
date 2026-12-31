@@ -1,4 +1,4 @@
-// The office marker on /contactus. Drawn on the same 24px grid and stroke as
+// The office marker on /contact. Drawn on the same 24px grid and stroke as
 // MailIcon, in currentColor, so it takes the colour of the text it labels.
 const PinIcon = () => {
   return (

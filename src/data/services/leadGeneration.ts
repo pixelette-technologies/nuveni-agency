@@ -1,14 +1,7 @@
 import { navCta } from "@/data/navigation";
 
-// Locked Lead Generation & Audience Acquisition copy (22 Nov 2026 handoff).
-// The title stays the existing route title so "lead generation" remains the
-// primary search term. The description is widened: the previous sentence
-// promised a handoff to sales, which the approved page does not claim.
-// FAQ answers stay inside what the site already says it does, plus the
-// outcome types on this page. They do not promise a result.
-
 export const leadGenerationMeta = {
-  title: "Lead Generation | Nuveni Agency",
+  title: "Lead Generation",
   description:
     "Lead generation and audience acquisition for qualified enquiries, applications, registrations and participation, with audience research, campaigns, landing pages and follow-up.",
   keywords:
@@ -21,7 +14,7 @@ export const leadGenerationContent = {
     headingLead: "Turn the right interest into",
     headingEmphasis: "meaningful action",
     lead: "We help organisations reach the right audiences and turn interest into qualified enquiries, applications, registrations and participation.",
-    cta: { label: "Discuss your project", href: navCta.to },
+    cta: { label: "Discuss Your Project", href: navCta.to },
     strap: "Interest becomes action when the next step matters",
     artAlt:
       "Illustrative triptych with a smooth exclamation mark, the word ACTION repeated on red, and a textured exclamation mark on pink"
@@ -69,7 +62,7 @@ export const leadGenerationContent = {
   close: {
     heading: "Let's talk about your next opportunity",
     lead: "Tell us what you want to achieve and we'll explore the right approach.",
-    cta: { label: "Discuss your project", href: navCta.to }
+    cta: { label: "Discuss Your Project", href: navCta.to }
   },
   faqs: {
     heading: "Useful questions",
@@ -77,7 +70,7 @@ export const leadGenerationContent = {
       {
         question: "Can you support both commercial and public-interest campaigns?",
         answer:
-          "Yes. Nuveni Agency works with commercial briefs and public-interest campaigns. A commercial brief can aim at qualified enquiries. A public-interest brief can aim at applications, registrations or participation."
+          "Yes. A commercial brief can aim at qualified enquiries. A public-interest brief can aim at applications, registrations or participation."
       },
       {
         question: "How do you identify and reach the right audiences?",

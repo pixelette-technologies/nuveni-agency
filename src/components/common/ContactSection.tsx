@@ -32,7 +32,7 @@ interface ContactSectionProps {
   /** False where this section's own heading already says what the form's
    *  intro says. The form opens on "Start here / Tell us what needs to grow."
    *  and a section headed with the same line would print it twice, side by
-   *  side. /contactus and the five deeper-experience pages set it false. */
+   *  side. /contact and the five deeper-experience pages set it false. */
   formIntro?: boolean;
 }
 

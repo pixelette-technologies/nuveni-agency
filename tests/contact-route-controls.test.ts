@@ -47,9 +47,10 @@ test("form renders with recorded privacy defaults", () => {
   assert.match(form, /const privacyNoticeUrl = PRIVACY_HREF;/);
   assert.match(form, /publicNoticeVersion\(\)/);
   assert.match(form, /publicConsentText\(DEFAULT_CONSENT_TEXT\)/);
+  assert.match(legal, /siteConfig\.agencyName/);
   assert.match(
     legal,
-    /I agree that Nuveni Agency may use the details above to respond to my enquiry\./
+    /I agree that \$\{siteConfig\.agencyName\} may use the details above to respond to my enquiry\./
   );
   assert.match(form, /const governanceReady = Boolean\(privacyNoticeUrl && noticeVersion && consentText\)/);
   assert.match(form, /if \(!governanceReady\)/);

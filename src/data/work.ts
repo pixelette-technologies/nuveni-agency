@@ -1,23 +1,15 @@
-import { CLIENT_1_LABEL, siteConfig } from "@/config/site";
+import { hasApprovedDemo, siteConfig } from "@/config/site";
 
 export const workPage = {
   hero: {
     eyebrow: "Work & Demos",
     headingLead: "Launch work stays",
     headingAccent: "confidential",
-    lead: "Because client strategies and live commercial data are confidential, we don't publish generic PDF case studies. Instead, book a 20-minute private walkthrough to see our working frameworks and diagnostics live."
+    lead: "Client strategies stay confidential. Start with a project conversation, and we will show working examples only when an approved demonstration exists."
   },
-  client: {
-    eyebrow: "Active client launch partnership",
-    title: `${CLIENT_1_LABEL} — February 2027 Launch`,
-    scope: [
-      "Go-To-Market & Launch Strategy",
-      "Lean budget allocation",
-      "Founder-led organic engine across Instagram, LinkedIn and YouTube",
-      "Micro-community seeding",
-      "Email capture"
-    ],
-    status: "In Progress — Post-launch metrics updating March/April 2027"
+  hold: {
+    heading: "Named engagements stay unpublished until approval",
+    body: "We do not publish a launch date, results, testimonials, metrics or a planned case-study date unless those facts are confirmed. Unfinished products stay off this page."
   },
   demos: [
     {
@@ -31,14 +23,20 @@ export const workPage = {
       enabled: siteConfig.demos.launchBlueprint
     },
     {
+      id: "seoMateWalkthrough",
+      title: "SEO Mate Walkthrough",
+      enabled: siteConfig.demos.seoMateWalkthrough
+    },
+    {
       id: "marketNerveWalkthrough",
-      title: "MarketNerve Live Walkthrough",
+      title: "MarketNerve Walkthrough",
       enabled: siteConfig.demos.marketNerveWalkthrough
     }
-  ],
-  founding: {
-    heading: "Founding Client Programme",
-    lead: "We are inviting one or two additional organisations to join on a tightly scoped launch or audit sprint in Q1 2027.",
-    cta: { label: "Book a Private Demo", to: "/demo" }
-  }
+  ].filter(demo => demo.enabled),
+  close: {
+    heading: "Let’s talk about your next opportunity",
+    lead: "Tell us the objective. A private demo is optional and only offered when an approved example exists.",
+    cta: { label: "Discuss Your Project", to: "/contact" }
+  },
+  hasDemo: hasApprovedDemo()
 } as const;

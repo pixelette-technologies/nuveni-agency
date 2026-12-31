@@ -9,7 +9,8 @@ const contentSecurityPolicy = [
   `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV !== "production" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  "img-src 'self' data: https:",
+  "img-src 'self' data: https: blob:",
+  "media-src 'self'",
   "connect-src 'self'",
   "upgrade-insecure-requests"
 ].join("; ");
@@ -46,11 +47,23 @@ const nextConfig: NextConfig = {
       { source: "/public-sector", destination: "/sectors", permanent: true },
       { source: "/public-sector/:slug", destination: "/sectors", permanent: true },
       { source: "/public-sector/:slug/:rest*", destination: "/sectors", permanent: true },
-      // Retired service pages still 308 to /services. Paths with a file
-      // extension are public assets under /public/services and must not match:
-      // redirects run before the filesystem, including /public.
-      { source: "/services/:path((?!.*\\.).+)", destination: "/services", permanent: true },
-      { source: "/strategy-positioning", destination: "/services", permanent: true },
+      { source: "/services/lead_genration", destination: "/services/lead_generation", permanent: true },
+      { source: "/services/social-media-marketing", destination: "/services/social_media_marketing", permanent: true },
+      { source: "/services/email-marketing", destination: "/services/email_marketing", permanent: true },
+      { source: "/services/seo-and-content-marketing", destination: "/services/seo_and_content_marketing", permanent: true },
+      { source: "/services/influencer-marketing", destination: "/services/influencer_marketing", permanent: true },
+      { source: "/services/ads-ppc", destination: "/services/ads_ppc", permanent: true },
+      { source: "/services/lead-generation", destination: "/services/lead_generation", permanent: true },
+      { source: "/services/marketing-analytics", destination: "/services/marketing_analytics_and_reporting", permanent: true },
+      // Unknown service URLs without a file extension collapse to the hub.
+      // Restored specialist slugs are excluded. Asset paths with an extension
+      // stay on /public/services.
+      {
+        source:
+          "/services/:path((?!(?:influencer_marketing|social_media_marketing|seo_and_content_marketing|ads_ppc|lead_generation|pr|email_marketing|marketing_analytics_and_reporting)$)(?!.*\\.).+)",
+        destination: "/services",
+        permanent: true
+      },
       { source: "/social-value", destination: "/", permanent: true },
       { source: "/results", destination: "/work", permanent: true },
       { source: "/results/:slug", destination: "/work", permanent: true },

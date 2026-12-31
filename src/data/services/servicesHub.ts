@@ -1,49 +1,28 @@
+import { navCta } from "@/data/navigation";
+
 export const servicesHub = {
   hero: {
     eyebrow: "Services",
-    headingLead: "Launch strategy, AI visibility and",
-    headingAccent: "accountable delivery",
-    lead: "Two fixed-scope entry offers, then five capabilities built around the commercial launch rather than a menu of channels."
+    headingLead: "Five capabilities,",
+    headingAccent: "built around the objective",
+    lead: "Brand and strategy, creative and campaigns, communications and engagement, digital visibility and growth, and measurement and insight — organised around what the business needs to move."
   },
   offers: [
     {
-      title: "Go-To-Market & Launch Strategy Sprint",
-      body: "Positioning, channel selection, a 90-day content loop and a lean budget blueprint for the first commercial push."
+      title: "Marketing growth diagnostic",
+      body: "A structured look at positioning, audience and the next commercial decision, with a clear readout of what to do next. Output: findings and a recommended first step. No published price."
     },
     {
-      title: "2027 Marketing & AI Visibility Audit",
-      body: "Google SEO, AI search citation gaps in ChatGPT, Gemini and Perplexity, and attribution fixes before spend scales."
-    }
-  ],
-  capabilities: [
-    {
-      index: "01",
-      title: "Go-To-Market & Commercial Launch Strategy",
-      body: "Positioning, channel choice and a 90-day launch plan built around a lean budget."
+      title: "SEO, content and AI visibility audit",
+      body: "A review of search foundations, useful content and how expertise is represented in AI-assisted discovery. Output: priority gaps and a practical improvement sequence. No ranking or citation guarantee."
     },
     {
-      index: "02",
-      title: "Search, Content & AI Visibility (GEO/AEO)",
-      body: "Be found in search and cited in AI answers, with content that earns the mention."
-    },
-    {
-      index: "03",
-      title: "Attribution & Commercial Performance",
-      body: "Connect activity to enquiries, pipeline and the next commercial decision."
-    },
-    {
-      index: "04",
-      title: "Differentiated Campaigns (Human-Led, AI-Assisted)",
-      body: "Campaign ideas people remember, produced with AI where it speeds the work without flattening the point of view."
-    },
-    {
-      index: "05",
-      title: "Founder-Led Organic, PR & Earned Trust",
-      body: "Organic channels, earned media and founder-led trust that a launch can keep after paid activity stops."
+      title: "Go-to-market / launch sprint",
+      body: "Positioning, channel choice and a first-wave plan for bringing an offer to market. Output: a launch plan and the next actions. Clients with a clear brief can proceed directly to implementation; ongoing support remains available."
     }
   ],
   close: {
     heading: "Let’s talk about your next opportunity",
-    cta: { label: "Book a Private Demo", to: "/demo" }
+    cta: { label: navCta.label, to: navCta.to }
   }
 } as const;

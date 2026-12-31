@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import { ErrorMessage, Field, Form, Formik, FormikHelpers } from "formik";
 import * as Yup from "yup";
 import { DEMO_OPTIONS } from "@/lib/contactContract";
-import { DEFAULT_CONSENT_TEXT, PRIVACY_HREF, publicConsentText, publicNoticeVersion } from "@/data/legal";
+import { DEFAULT_CONSENT_TEXT, PRIVACY_HREF, SENSITIVE_DATA_WARNING, publicConsentText, publicNoticeVersion } from "@/data/legal";
+import Link from "next/link";
 import { Button, FormInput, FormSelect, FormTextArea, Heading } from "../feature";
 
 interface DemoValues {
@@ -139,6 +140,7 @@ export default function DemoForm() {
               name='description'
               place='Share the launch, audit or commercial problem if you want to.'
             />
+            <p className='small'>{SENSITIVE_DATA_WARNING}</p>
             <label className='contactUsFormConsent' htmlFor='demo-consent'>
               <Field type='checkbox' name='consent' id='demo-consent' />
               <span>
@@ -163,6 +165,12 @@ export default function DemoForm() {
                 The enquiry route is unavailable. No submission has been confirmed.
               </p>
             )}
+            <p className='small'>
+              Prefer a project conversation?{" "}
+              <Link href='/contact' className='link'>
+                Discuss Your Project
+              </Link>
+            </p>
           </Form>
         )}
       </Formik>

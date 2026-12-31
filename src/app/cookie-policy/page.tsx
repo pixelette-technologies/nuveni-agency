@@ -8,7 +8,7 @@ export async function generateMetadata() {
   return await pageMetadata({
     title: "Cookie Policy",
     description:
-      "How Nuveni Agency uses cookies and similar technologies, and how to change your choice.",
+      `How ${siteConfig.agencyName} uses cookies and similar technologies, and how to change your choice.`,
     path: "/cookie-policy"
   });
 }

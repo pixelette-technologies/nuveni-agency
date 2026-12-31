@@ -12,26 +12,11 @@ export const primaryNav: NavItem[] = [
 ];
 
 export const footerCapabilityGroups = [
-  {
-    name: "Go-To-Market & Commercial Launch Strategy",
-    href: "/services#capability-01"
-  },
-  {
-    name: "Search, Content & AI Visibility",
-    href: "/services#capability-02"
-  },
-  {
-    name: "Attribution & Commercial Performance",
-    href: "/services#capability-03"
-  },
-  {
-    name: "Differentiated Campaigns",
-    href: "/services#capability-04"
-  },
-  {
-    name: "Founder-Led Organic, PR & Earned Trust",
-    href: "/services#capability-05"
-  }
+  { name: "Brand and Strategy", href: "/services#capability-01" },
+  { name: "Creative and Campaigns", href: "/services#capability-02" },
+  { name: "Communications and Engagement", href: "/services#capability-03" },
+  { name: "Digital Visibility and Growth", href: "/services#capability-04" },
+  { name: "Measurement and Insight", href: "/services#capability-05" }
 ] as const;
 
-export const navCta = { label: "Book a Private Demo", to: "/demo" };
+export const navCta = { label: "Discuss Your Project", to: "/contact" };

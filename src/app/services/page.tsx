@@ -2,8 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/common";
 import { Heading, Text } from "@/components/feature";
+import { capabilityGroups } from "@/data/services/capabilityGroups";
 import { servicesHub } from "@/data/services/servicesHub";
 import { pageMetadata, SITE_URL } from "@/data/site";
+import { CapabilityExplorer } from "@/components/ui/services";
 import LeadOffer from "@/components/ui/leadGeneration/LeadOffer";
 import LeadOutcomes from "@/components/ui/leadGeneration/LeadOutcomes";
 import PaidMediaHero from "@/components/ui/paidMedia/PaidMediaHero";
@@ -16,7 +18,7 @@ export async function generateMetadata() {
     description: servicesHub.hero.lead,
     path: "/services",
     keywords:
-      "go-to-market strategy, AI visibility audit, launch marketing, attribution, founder-led PR"
+      "brand and strategy, creative campaigns, communications, SEO, AI visibility, measurement"
   });
 }
 
@@ -52,7 +54,7 @@ export default function ServicesIndexPage() {
       <section className='sec' aria-labelledby='entry-offers-title'>
         <Container className='main'>
           <Heading className='h2' level={2} id='entry-offers-title'>
-            Two fixed-scope entry offers
+            Defined entry offers
           </Heading>
           <div className='servicesOffers'>
             {servicesHub.offers.map(offer => (
@@ -65,23 +67,8 @@ export default function ServicesIndexPage() {
         </Container>
       </section>
 
-      <section className='sec' aria-labelledby='capabilities-title'>
-        <Container className='main'>
-          <Heading className='h2' level={2} id='capabilities-title'>
-            Five core capabilities
-          </Heading>
-          <ol className='servicesCaps'>
-            {servicesHub.capabilities.map(capability => (
-              <li key={capability.index} id={`capability-${capability.index}`}>
-                <span>{capability.index}</span>
-                <div>
-                  <h3 className='h4'>{capability.title}</h3>
-                  <p>{capability.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Container>
+      <section className='sec' aria-label='Five capabilities'>
+        <CapabilityExplorer groups={capabilityGroups} />
       </section>
 
       <section className='sec' aria-labelledby='lead-visual-title'>

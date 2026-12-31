@@ -58,7 +58,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: "%s"
     },
     description:
-      "A strategy-led marketing and launch agency built for measurable impact.",
+      "A marketing and communications agency combining strategy, creativity, digital marketing and technology.",
     openGraph: {
       type: "website",
       locale: "en_GB",
@@ -86,11 +86,10 @@ const structuredData = {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
-      legalName: company.legalName,
+      ...(company.legalName.includes("[TBD") ? {} : { legalName: company.legalName }),
       url: SITE_URL,
       logo: `${SITE_URL}/nuveni-agency.svg`,
-      description:
-        "Nuveni Agency is a strategy-led marketing and launch agency built for measurable impact.",
+      description: `${SITE_NAME} is a marketing and communications agency combining strategy, creativity, digital marketing and technology.`,
       ...(CONTACT_EMAIL_IS_PLACEHOLDER
         ? {}
         : {
@@ -100,11 +99,15 @@ const structuredData = {
               email: CONTACT_EMAIL
             }
           }),
-      identifier: {
-        "@type": "PropertyValue",
-        name: "Companies House company number",
-        value: company.companyNumber
-      }
+      ...(company.companyNumber.includes("[TBD")
+        ? {}
+        : {
+            identifier: {
+              "@type": "PropertyValue",
+              name: "Companies House company number",
+              value: company.companyNumber
+            }
+          })
     },
     {
       "@type": "WebSite",

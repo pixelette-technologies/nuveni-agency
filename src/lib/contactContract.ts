@@ -9,19 +9,38 @@ export interface ContactAttribution {
   referrer?: string;
 }
 
+import { siteConfig } from "../config/site.ts";
+
 export const QUALIFICATION_OPTIONS = [
-  "New Product Launch",
-  "AI Visibility Audit",
-  "Ongoing Strategy Support",
-  "General Enquiry"
+  "Strategy and positioning",
+  "Creative and campaigns",
+  "Communications and engagement",
+  "Digital visibility and growth",
+  "Measurement and insight",
+  "Launch",
+  "Ongoing support",
+  "Agency partnership",
+  "Other"
 ] as const;
 
-export const DEMO_OPTIONS = [
-  "Live SEO & AI Visibility Audit",
-  "Zero-to-Launch Strategy Blueprint",
-  "MarketNerve Walkthrough [Waitlist / By Request]",
-  "General Strategy Consultation"
-] as const;
+function approvedDemoOptions(): string[] {
+  const options: string[] = [];
+  if (siteConfig.demos.aiVisibilityAudit) {
+    options.push("Live SEO & AI Visibility Audit");
+  }
+  if (siteConfig.demos.launchBlueprint) {
+    options.push("Zero-to-Launch Strategy Blueprint");
+  }
+  if (siteConfig.demos.seoMateWalkthrough) {
+    options.push("SEO Mate Walkthrough");
+  }
+  if (siteConfig.demos.marketNerveWalkthrough) {
+    options.push("MarketNerve Walkthrough");
+  }
+  return options;
+}
+
+export const DEMO_OPTIONS = approvedDemoOptions();
 
 export const IMPROVE_OPTIONS = [
   ...QUALIFICATION_OPTIONS,

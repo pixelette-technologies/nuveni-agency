@@ -6,7 +6,7 @@ export const accessibilityContent = {
     heading: "Making our website easier to use",
     headingLines: ["Making our website", "easier to use"],
     paragraphs: [
-      "We want everyone visiting Nuveni Agency to be able to explore our services, find the information they need and get in touch without unnecessary barriers.",
+      "We want everyone visiting this website to be able to explore our services, find the information they need and get in touch without unnecessary barriers.",
       "Accessibility is an important part of good digital design. It means considering how people navigate a website, read its content and interact with it using different devices and assistive technologies."
     ]
   },

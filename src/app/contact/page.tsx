@@ -10,14 +10,14 @@ import { pageMetadata, SITE_URL } from "@/data/site";
 const PAGE_URL = `${SITE_URL}/contact`;
 
 const description =
-  "Tell us what you want to launch or fix. New product launches, AI visibility audits and ongoing strategy support start in the same place.";
+  "Tell us what you want to achieve. Strategy, campaigns, communications, visibility, measurement and launch support start in the same place.";
 
 export async function generateMetadata() {
   return await pageMetadata({
     title: "Contact",
     description,
     path: "/contact",
-    keywords: ["contact Nuveni Agency", "launch marketing enquiry", "private demo"]
+    keywords: ["contact", "marketing enquiry", "discuss your project"]
   });
 }
 

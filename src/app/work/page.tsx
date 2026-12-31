@@ -28,70 +28,60 @@ export default function WorkPage() {
       <section className='sec'>
         <Container className='main'>
           <article className='workCard'>
-            <Text className='eyebrow'>{workPage.client.eyebrow}</Text>
             <Heading className='h2' level={2}>
-              {workPage.client.title}
+              {workPage.hold.heading}
             </Heading>
-            <ul>
-              {workPage.client.scope.map(item => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p className='workCard__status'>{workPage.client.status}</p>
+            <p>{workPage.hold.body}</p>
           </article>
         </Container>
       </section>
 
-      <section className='sec'>
-        <Container className='main'>
-          <Heading className='h2' level={2}>
-            Private Demo Suite
-          </Heading>
-          <div className='demoToggle' role='tablist' aria-label='Demo cards'>
-            {workPage.demos.map(demo => (
-              <button
-                key={demo.id}
-                type='button'
-                role='tab'
-                aria-selected={activeDemo === demo.id}
-                className={activeDemo === demo.id ? "is-active" : undefined}
-                onClick={() => setActiveDemo(demo.id)}
-              >
-                {demo.enabled
-                  ? demo.title
-                  : `${demo.title} [Waitlist / By Request]`}
-              </button>
-            ))}
-          </div>
-          {workPage.demos.map(demo =>
-            activeDemo === demo.id ? (
-              <article key={demo.id} className='workCard'>
-                <Heading className='h3' level={3}>
+      {workPage.hasDemo ? (
+        <section className='sec'>
+          <Container className='main'>
+            <Heading className='h2' level={2}>
+              Private Demo Suite
+            </Heading>
+            <div className='demoToggle' role='tablist' aria-label='Demo cards'>
+              {workPage.demos.map(demo => (
+                <button
+                  key={demo.id}
+                  type='button'
+                  role='tab'
+                  aria-selected={activeDemo === demo.id}
+                  className={activeDemo === demo.id ? "is-active" : undefined}
+                  onClick={() => setActiveDemo(demo.id)}
+                >
                   {demo.title}
-                </Heading>
-                <p>
-                  {demo.enabled
-                    ? "Available as a live 20-minute private walkthrough."
-                    : "Waitlist / by request until the walkthrough is stable."}
-                </p>
-                <Link href='/demo' className='btn btn--pill'>
-                  {demo.enabled ? "Request this demo" : "Join the waitlist"}
-                </Link>
-              </article>
-            ) : null
-          )}
-        </Container>
-      </section>
+                </button>
+              ))}
+            </div>
+            {workPage.demos.map(demo =>
+              activeDemo === demo.id ? (
+                <article key={demo.id} className='workCard'>
+                  <Heading className='h3' level={3}>
+                    {demo.title}
+                  </Heading>
+                  <p>Available as a live 20-minute private walkthrough.</p>
+                  <Link href='/demo' className='btn btn--pill'>
+                    Request this demo
+                  </Link>
+                </article>
+              ) : null
+            )}
+          </Container>
+        </section>
+      ) : null}
 
       <section className='sec'>
         <Container className='main'>
           <div className='servicesClose__card'>
             <Heading className='h2' level={2}>
-              {workPage.founding.heading}
+              {workPage.close.heading}
             </Heading>
-            <p>{workPage.founding.lead}</p>
-            <Link href={workPage.founding.cta.to} className='btn btn--pill'>
-              {workPage.founding.cta.label}
+            <p>{workPage.close.lead}</p>
+            <Link href={workPage.close.cta.to} className='btn btn--pill'>
+              {workPage.close.cta.label}
             </Link>
           </div>
         </Container>

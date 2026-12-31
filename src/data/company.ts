@@ -16,5 +16,5 @@ export const company = {
 
 /** One factual footer line for the default OG card. */
 export function companyOgFooter(): string {
-  return `Marketing and launch agency`;
+  return `Marketing and communications agency`;
 }

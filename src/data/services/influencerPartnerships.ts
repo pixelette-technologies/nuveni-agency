@@ -3,7 +3,7 @@
 // Imagery recovered from that mock into /public/services/influencer-partnerships/.
 
 export const influencerPartnershipsMeta = {
-  title: "Influencer & Partnerships | Influencer Marketing | Nuveni Agency",
+  title: "Influencer & Partnerships | Influencer Marketing",
   description:
     "Connect with the right creators and partners to build awareness, credibility and measurable growth."
 };
@@ -73,6 +73,6 @@ export const influencerPartnershipsContent = {
   },
   close: {
     heading: "Let's build your next campaign.",
-    cta: { label: "Book a Private Demo", href: "/demo" }
+    cta: { label: "Discuss Your Project", href: "/contact" }
   }
 };

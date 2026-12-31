@@ -1,5 +1,6 @@
 import { Container } from "@/components/common";
 import { Heading, Text } from "@/components/feature";
+import { siteConfig } from "@/config/site";
 
 export default function AboutBriefBlocks() {
   return (
@@ -9,8 +10,7 @@ export default function AboutBriefBlocks() {
           How the work is delivered
         </Heading>
         <Text className='body'>
-          Nuveni Agency brings together founder leadership and a curated bench
-          of vetted marketing specialists around the needs of each engagement.
+          {siteConfig.agencyName} scales specialist delivery to the brief.
           Scope and responsibilities are agreed before work starts, and the
           agency remains accountable for the client relationship and delivery
           standards.

@@ -11,7 +11,7 @@ import {
 } from "formik";
 import { contactUSvalidationSchema } from "@/validations/contactUsValidation";
 import { QUALIFICATION_OPTIONS } from "@/lib/contactContract";
-import { DEFAULT_CONSENT_TEXT, PRIVACY_HREF, publicConsentText, publicNoticeVersion } from "@/data/legal";
+import { DEFAULT_CONSENT_TEXT, PRIVACY_HREF, SENSITIVE_DATA_WARNING, publicConsentText, publicNoticeVersion } from "@/data/legal";
 import {
   Button,
   FormInput,
@@ -342,6 +342,7 @@ const ContactUsForm: React.FC<ContactUsFormProps> = ({ showIntro = true }) => {
               name='description'
               place='Tell us what you are trying to achieve, what is getting in the way and anything we should know before we speak.'
             />
+            <p className='small'>{SENSITIVE_DATA_WARNING}</p>
             <label className='contactUsFormConsent' htmlFor='consent'>
               <Field
                 type='checkbox' name='consent'

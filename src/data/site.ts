@@ -33,7 +33,7 @@ export function companyFactLine(): string {
 type PageMetaInput = {
   /**
    * Page title without the brand suffix, e.g. "About". The helper appends
-   * "| Nuveni Agency" unless `title` already contains it.
+   * the agency name unless `title` already contains it.
    */
   title: string;
   description: string;
@@ -50,13 +50,13 @@ type PageMetaInput = {
 
 function withBrand(title: string, absoluteTitle?: boolean): string {
   if (absoluteTitle) return title;
-  if (/nuveni agency/i.test(title)) return title;
+  if (title.toLowerCase().includes(SITE_NAME.toLowerCase())) return title;
   return `${title} | ${SITE_NAME}`;
 }
 
 function ogTitle(title: string, absoluteTitle?: boolean): string {
   if (absoluteTitle) return title;
-  if (/nuveni agency/i.test(title)) return title;
+  if (title.toLowerCase().includes(SITE_NAME.toLowerCase())) return title;
   return `${title} · ${SITE_NAME}`;
 }
 

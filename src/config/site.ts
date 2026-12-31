@@ -1,9 +1,10 @@
 /**
- * Single identity source for Nuveni Agency.
+ * Single identity source for the agency.
  *
  * Brand name is locked. Legal name, domain, email, company number and
- * registered address stay as marked TBD placeholders until those facts
- * are supplied. Do not invent replacements.
+ * registered address stay in this file as TBD placeholders until those
+ * facts are supplied. Do not invent replacements, and do not print the
+ * placeholder strings on public pages.
  */
 
 export const siteConfig = {
@@ -17,8 +18,9 @@ export const siteConfig = {
   localOrigin: "http://localhost:3000",
   copyrightYear: 2027,
   demos: {
-    aiVisibilityAudit: true,
-    launchBlueprint: true,
+    aiVisibilityAudit: false,
+    launchBlueprint: false,
+    seoMateWalkthrough: false,
     marketNerveWalkthrough: false
   },
   social: {
@@ -42,10 +44,36 @@ export function publicSocialLinks(): ReadonlyArray<{
 export const CLIENT_1_LABEL =
   "UK health & emotional wellbeing startup";
 
+export function isPlaceholderValue(value: string): boolean {
+  return !value.trim() || value.includes("[TBD") || value.includes("[TBC");
+}
+
 export function isPlaceholderEmail(value: string): boolean {
-  return value.includes("[TBD") || !value.includes("@") || value.includes(" ");
+  return isPlaceholderValue(value) || !value.includes("@") || value.includes(" ");
 }
 
 export function isPlaceholderDomain(value: string): boolean {
-  return value.includes("[TBD") || !/^https?:\/\//i.test(value);
+  return isPlaceholderValue(value) || !/^https?:\/\//i.test(value);
+}
+
+export function hasApprovedDemo(): boolean {
+  return Object.values(siteConfig.demos).some(Boolean);
+}
+
+export function publicLegalFacts() {
+  return {
+    legalEntityName: isPlaceholderValue(siteConfig.legalEntityName)
+      ? null
+      : siteConfig.legalEntityName,
+    companyNumber: isPlaceholderValue(siteConfig.companyNumber)
+      ? null
+      : siteConfig.companyNumber,
+    registeredAddress: isPlaceholderValue(siteConfig.registeredAddress)
+      ? null
+      : siteConfig.registeredAddress,
+    contactEmail: isPlaceholderEmail(siteConfig.contactEmail)
+      ? null
+      : siteConfig.contactEmail,
+    domain: isPlaceholderDomain(siteConfig.domain) ? null : siteConfig.domain
+  };
 }

@@ -108,8 +108,8 @@ const ManageCookies = ({
               <p className='privacyPanel__body'>
                 This local site does not load Google Analytics. A consent
                 choice is stored in this browser so the banner does not keep
-                asking. No analytics cookies are set until a Nuveni property
-                exists.
+                asking. No analytics cookies are set until a confirmed
+                analytics property exists.
               </p>
               <p className='privacyPanel__state' role='status'>
                 {state}

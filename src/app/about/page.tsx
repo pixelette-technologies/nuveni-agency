@@ -1,21 +1,24 @@
 import {
   AboutBuilt,
-  AboutCeo,
   AboutClose,
   AboutUsHero,
   AboutWhy,
   Principles
 } from "@/components/ui/aboutUs";
 import AboutBriefBlocks from "@/components/ui/aboutUs/AboutBriefBlocks";
+import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/data/site";
 
 export async function generateMetadata() {
   return await pageMetadata({
     title: "About",
-    description:
-      "Nuveni Agency assembles the team around the brief, not around a fixed org chart. Founder-led launch marketing with a curated bench of specialists.",
+    description: `${siteConfig.agencyName} assembles the team around the brief, not around a fixed org chart. A marketing and communications agency combining strategy, creativity, digital marketing and technology.`,
     path: "/about",
-    keywords: ["about Nuveni Agency", "launch marketing agency", "founder-led marketing"]
+    keywords: [
+      `about ${siteConfig.agencyName}`,
+      "marketing and communications agency",
+      "specialist marketing"
+    ]
   });
 }
 
@@ -24,7 +27,6 @@ export default function AboutPage() {
     <>
       <AboutUsHero />
       <AboutWhy />
-      <AboutCeo />
       <AboutBuilt />
       <Principles />
       <AboutBriefBlocks />

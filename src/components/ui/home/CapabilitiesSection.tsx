@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container } from "@/components/common";
 import { capabilitiesCopy } from "@/data/home";
 import EditorialCopy from "./EditorialCopy";
@@ -39,9 +40,9 @@ export default function CapabilitiesSection() {
               <ul className='capabilitiesNames'>
                 {capabilitiesCopy.capabilities.map(capability => (
                   <li key={capability.name}>
-                    <span className='capabilitiesNames__name'>
+                    <Link href={capability.href} className='capabilitiesNames__name'>
                       {capability.name}
-                    </span>
+                    </Link>
                     <span className='capabilitiesNames__cadence'>
                       {capability.cadence}
                     </span>

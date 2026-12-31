@@ -4,40 +4,32 @@
 @use "../serviceHeroCopy" as heroCopy;
 @use "../sectionHead" as sectionHead;
 
-.ipPage,
-.ipHero,
-.ipDeliver {
-  --ip-cream: var(--color-canvas);
-  --ip-burgundy: var(--color-anchor-dark);
-  --ip-magenta: var(--color-primary);
-  --ip-magenta-deep: var(--color-primary-hover);
-  --ip-ink: var(--color-text-primary);
-  --ip-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
 .ipPage {
+  --ip-cream: #fbf7f2;
+  --ip-burgundy: #4b1635;
+  --ip-magenta: #e11d74;
+  --ip-magenta-deep: #c0105a;
+  --ip-ink: #2a1420;
+  --ip-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   background: var(--ip-cream);
 }
 
 // --- Hero ------------------------------------------------------------------
-// Deep burgundy banner with creator photography and cream inverse copy.
+// Full-bleed collage + Social Value–style light copy box (no dash, same type).
 
 .ipHero {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  align-items: stretch;
+  position: relative;
+  display: flex;
+  align-items: center;
   isolation: isolate;
   overflow: hidden;
   min-height: clamp(28rem, 70vw, 36rem);
-  padding-inline: max(20px, calc((100% - var(--container-wrap)) / 2));
-  gap: clamp(1.5rem, 3vw, 2.75rem);
-  background: var(--color-anchor-dark);
-  color: var(--color-text-inverse);
 }
 
 .ipHero__media {
-  position: relative;
-  min-height: 18rem;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
 }
 
@@ -49,37 +41,32 @@
 .ipHero__copy {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: auto;
-  margin: 0;
-  padding-block: clamp(2rem, 3vw, 3.5rem);
-  padding-inline: 0;
-  background: transparent;
+  width: min(34rem, calc(100% - 2.5rem));
+  margin-block: clamp(1.5rem, 3vw, 2.75rem);
+  margin-left: max(1.25rem, calc((100vw - var(--container-wrap)) / 2));
+  margin-right: 1.25rem;
+  padding: clamp(1.15rem, 1.5vw, 1.75rem) clamp(1.15rem, 1.8vw, 1.85rem);
+  background: rgb(255 255 255 / 90%);
 }
 
 .ipHero__eyebrow {
-  @include heroCopy.service-hero-eyebrow-on-dark;
-  color: var(--color-accent-wash);
+  @include heroCopy.service-hero-eyebrow;
 }
 
 .ipHero__heading {
-  @include heroCopy.service-hero-heading-on-dark;
-  color: var(--color-text-inverse);
+  @include heroCopy.service-hero-heading;
 }
 
 .ipHero__headingLead {
-  color: var(--color-text-inverse);
+  color: var(--color-plum-ink);
 }
 
 .ipHero__headingAccent {
-  @include heroCopy.service-hero-heading-em-on-dark;
+  @include heroCopy.service-hero-heading-em;
 }
 
 .ipHero__lead {
-  @include heroCopy.service-hero-lead-on-dark;
-  color: var(--color-text-inverse);
+  @include heroCopy.service-hero-lead;
 }
 
 .ipHero__cta {
@@ -109,7 +96,7 @@
 
 .ipDeliver {
   padding-block: clamp(3rem, 2rem + 4vw, 5rem);
-  background: var(--color-canvas);
+  background: var(--ip-cream);
 }
 
 .ipDeliver__head {
@@ -152,9 +139,9 @@
   flex-direction: column;
   padding: 0.85rem 0.85rem 1.35rem;
   border-radius: 1.1rem;
-  background: var(--color-surface-white);
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--color-anchor-dark) 8%, transparent);
-  border: 1px solid var(--color-border-subtle);
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(75, 22, 53, 0.07);
+  border: 1px solid rgba(75, 22, 53, 0.04);
 }
 
 .ipDeliver__card:nth-child(4) {
@@ -204,7 +191,7 @@
   font-weight: 700;
   font-size: 1.05rem;
   line-height: 1.25;
-  color: var(--color-anchor-dark);
+  color: var(--ip-burgundy);
 }
 
 .ipDeliver__cardBody {
@@ -255,22 +242,7 @@
 
 @media (max-width: 767px) {
   .ipHero {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-
-  .ipHero {
-    padding-inline: 20px;
-  }
-
-  .ipHero__copy {
-    padding-inline: 0;
-    order: 2;
-  }
-
-  .ipHero__media {
-    min-height: 16rem;
-    order: 1;
+    min-height: 34rem;
   }
 
   .ipHero__image {

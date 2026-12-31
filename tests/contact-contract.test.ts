@@ -65,13 +65,13 @@ test("accepts the enquiry fields when supplied", () => {
   const body = valid() as unknown as Record<string, unknown>;
   body.company = "Example Ltd";
   body.companyWebsite = "example.invalid";
-  body.improve = "AI Visibility Audit";
+  body.improve = "Strategy and positioning";
   const result = validateContactPayload(body, "TEST-NOTICE-V1", now);
   assert.equal(result.ok, true);
   if (result.ok) {
     assert.equal(result.value.company, "Example Ltd");
     assert.equal(result.value.companyWebsite, "example.invalid");
-    assert.equal(result.value.improve, "AI Visibility Audit");
+    assert.equal(result.value.improve, "Strategy and positioning");
   }
 });
 
@@ -93,6 +93,7 @@ test("accepts the enquiry fields left empty", () => {
 
 for (const [name, mutate] of [
   ["unlisted improve option", (body: Record<string, unknown>) => { body.improve = "Vibes"; }],
+  ["disabled demo option", (body: Record<string, unknown>) => { body.improve = "Live SEO & AI Visibility Audit"; }],
   ["overlong company", (body: Record<string, unknown>) => { body.company = "x".repeat(201); }],
   ["overlong company website", (body: Record<string, unknown>) => { body.companyWebsite = "x".repeat(201); }]
 ] as const) {

@@ -2,26 +2,25 @@ import {
   HomeHero,
   ActivitySection,
   CapabilitiesSection,
-  LaunchStrip,
+  CompassCallout,
   RelevanceSection
 } from "@/components/ui/home";
 import { ContactSection } from "@/components/common";
 import { finalConversionCopy } from "@/data/home";
-import { pageMetadata } from "@/data/site";
+import { pageMetadata, SITE_NAME } from "@/data/site";
 
 export async function generateMetadata() {
   return await pageMetadata({
-    title:
-      "Nuveni Agency | A strategy-led marketing and launch agency built for measurable impact",
+    title: `${SITE_NAME} | Marketing that helps your business grow.`,
     description:
-      "We cut through AI-generated noise with commercial Go-To-Market strategy, AI visibility, and accountable specialist delivery.",
+      "We combine strategy, creativity, digital marketing and technology to help businesses reach the right audiences, attract customers and achieve measurable results.",
     path: "",
     absoluteTitle: true,
     keywords: [
-      "marketing and launch agency",
-      "go-to-market strategy",
-      "AI visibility",
-      "commercial launch"
+      "marketing and communications agency",
+      "marketing strategy",
+      "digital marketing",
+      "brand strategy"
     ]
   });
 }
@@ -31,8 +30,8 @@ export default function Home() {
     <>
       <HomeHero />
       <ActivitySection />
-      <LaunchStrip />
       <CapabilitiesSection />
+      <CompassCallout />
       <RelevanceSection />
       <ContactSection
         eyebrow={finalConversionCopy.eyebrow}

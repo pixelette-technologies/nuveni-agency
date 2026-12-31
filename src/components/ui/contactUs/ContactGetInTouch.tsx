@@ -20,6 +20,12 @@ const ContactGetInTouch = () => {
         </h2>
         <div className='contactTouch__split'>
           <div className='contactTouch__offices'>
+            {offices.length === 0 && CONTACT_EMAIL_IS_PLACEHOLDER ? (
+              <p className='contactTouch__note'>
+                Use the form to start a conversation. Confirmed office and
+                inbox details will appear here when they are available.
+              </p>
+            ) : null}
             {offices.map(office => (
               <div className='contactTouch__item' key={office.name}>
                 <span className='contactTouch__icon'>
@@ -36,24 +42,24 @@ const ContactGetInTouch = () => {
                 </div>
               </div>
             ))}
-            <div className='contactTouch__item'>
-              <span className='contactTouch__icon'>
-                <MailIcon />
-              </span>
-              {CONTACT_EMAIL_IS_PLACEHOLDER ? (
-                <p className='contactTouch__name'>{CONTACT_EMAIL}</p>
-              ) : (
+            {!CONTACT_EMAIL_IS_PLACEHOLDER ? (
+              <div className='contactTouch__item'>
+                <span className='contactTouch__icon'>
+                  <MailIcon />
+                </span>
                 <a className='contactTouch__name contactTouch__mail' href={`mailto:${CONTACT_EMAIL}`}>
                   {CONTACT_EMAIL}
                 </a>
-              )}
-            </div>
-            <p className='contactTouch__note'>
-              {company.legalName}
-            </p>
-            <p className='contactTouch__note'>
-              Company number {CONTACT_COMPANY_NUMBER}
-            </p>
+              </div>
+            ) : null}
+            {company.legalName.includes("[TBD") ? null : (
+              <p className='contactTouch__note'>{company.legalName}</p>
+            )}
+            {CONTACT_COMPANY_NUMBER ? (
+              <p className='contactTouch__note'>
+                Company number {CONTACT_COMPANY_NUMBER}
+              </p>
+            ) : null}
           </div>
           <div className='contactTouch__card'>
             <Heading className='h3' level={3}>

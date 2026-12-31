@@ -6,10 +6,13 @@ import Link from "next/link";
 import { company } from "@/data/company";
 import { footerCapabilityGroups } from "@/data/navigation";
 import { COOKIE_POLICY_HREF, PRIVACY_HREF } from "@/data/legal";
-import { publicSocialLinks, siteConfig } from "@/config/site";
+import { hasApprovedDemo, publicLegalFacts, publicSocialLinks, siteConfig } from "@/config/site";
 import { FaInstagram, FaLinkedinIn } from "react-icons/fa";
 
 export default function Footer() {
+  const facts = publicLegalFacts();
+  const showPrivateDemo = hasApprovedDemo();
+
   return (
     <footer className='site-footer footer'>
       <Container className='main'>
@@ -19,9 +22,9 @@ export default function Footer() {
               <BrandLogo variant='footer' />
             </span>
             <Text className='small'>
-              A strategy-led marketing and launch agency built for measurable
-              impact. Go-To-Market strategy, AI visibility, and accountable
-              specialist delivery.
+              A marketing and communications agency combining strategy,
+              creativity, digital marketing and technology to help businesses
+              grow.
             </Text>
             {publicSocialLinks().length > 0 ? (
               <div className='footerSocial'>
@@ -75,11 +78,13 @@ export default function Footer() {
                   Work &amp; Demos
                 </Link>
               </li>
-              <li>
-                <Link href='/demo' className='flink small'>
-                  Private Demo
-                </Link>
-              </li>
+              {showPrivateDemo ? (
+                <li>
+                  <Link href='/demo' className='flink small'>
+                    Private Demo
+                  </Link>
+                </li>
+              ) : null}
               <li>
                 <Link href='/contact' className='flink small'>
                   Contact
@@ -115,14 +120,17 @@ export default function Footer() {
           </ul>
           <p className='legal footerId'>
             <span>
-              © {siteConfig.copyrightYear} {company.legalName}
-            </span>{" "}
-            <span>Registered in England &amp; Wales</span>{" "}
-            <span>Company No. {company.companyNumber}</span>
+              © {siteConfig.copyrightYear}
+              {facts.legalEntityName ? ` ${facts.legalEntityName}` : ` ${siteConfig.agencyName}`}
+            </span>
+            {facts.legalEntityName ? <span>Registered in England &amp; Wales</span> : null}
+            {facts.companyNumber ? <span>Company No. {facts.companyNumber}</span> : null}
           </p>
-          <p className='legal footerId footerId--end'>
-            <span>{company.registeredOffice}</span>
-          </p>
+          {facts.registeredAddress ? (
+            <p className='legal footerId footerId--end'>
+              <span>{facts.registeredAddress}</span>
+            </p>
+          ) : null}
         </div>
       </Container>
     </footer>

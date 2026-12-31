@@ -4,7 +4,7 @@ import { sectorsOverview } from "@/data/industries/sectorsOverview";
 import { pageMetadata, SITE_URL } from "@/data/site";
 
 const description =
-  "Every market has its own challenges. We adapt launch and marketing strategy around commercial, consumer wellbeing, technology, property, education, retail and third-sector audiences.";
+  "Established B2B SMEs and technology businesses first, then professional services and funded consumer brands, with selected education, property and third-sector work.";
 
 export async function generateMetadata() {
   return await pageMetadata({
@@ -12,7 +12,7 @@ export async function generateMetadata() {
     description,
     path: "/sectors",
     keywords:
-      "commercial, consumer wellbeing, technology, property, education, retail, third-sector, launch marketing"
+      "B2B marketing, technology marketing, professional services, consumer brands, agency partnership"
   });
 }
 
@@ -29,7 +29,7 @@ export default function SectorsPage() {
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Sectors Nuveni Agency supports",
+    name: "Sectors we support",
     itemListElement: sectorsOverview.map(sector => ({
       "@type": "ListItem",
       position: sector.order,

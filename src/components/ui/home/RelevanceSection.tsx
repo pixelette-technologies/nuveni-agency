@@ -1,6 +1,6 @@
 import { Container } from "@/components/common";
 import { relevanceCopy } from "@/data/home";
-import DemoPreviewFrame from "./DemoPreviewFrame";
+import DuckPond from "./DuckPond";
 import EditorialCopy from "./EditorialCopy";
 import HomeSceneReveal from "./HomeSceneReveal";
 
@@ -11,7 +11,7 @@ export default function RelevanceSection() {
       labelledBy='relevance-title'
     >
       <div className='homeScene__art'>
-        <DemoPreviewFrame />
+        <DuckPond annotation={relevanceCopy.annotation} />
       </div>
       <div className='homeScene__body'>
         <Container className='main'>

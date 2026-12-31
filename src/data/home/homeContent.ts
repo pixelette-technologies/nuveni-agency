@@ -1,5 +1,6 @@
-import { aboutExperience } from "@/data/aboutus";
-import { CLIENT_1_LABEL } from "@/config/site";
+export const RESULTS_HREF = "/work";
+export const APPROACH_HREF = "/services";
+export const COMPASS_HREF = "/strategy-positioning";
 
 interface GrowthSystemContent {
   eyebrow: string;
@@ -14,24 +15,21 @@ interface GrowthSystemContent {
   cta?: { label: string; to: string };
 }
 
-export const RESULTS_HREF = "/work";
-export const APPROACH_HREF = "/services";
-
 export const heroCopy = {
-  eyebrow: "Strategy-led launch marketing",
+  eyebrow: "Marketing and communications",
   headline: {
-    lead: "A strategy-led marketing and launch agency built for",
-    tail: "measurable impact"
+    lead: "Marketing that helps your business grow.",
+    tail: ""
   },
   ogHeadline: [
-    "A strategy-led marketing",
-    "and launch agency built for",
-    "measurable impact"
+    "Marketing that helps",
+    "your business",
+    "grow."
   ] as const,
   support:
-    "We cut through AI-generated noise with commercial Go-To-Market strategy, AI visibility, and accountable specialist delivery.",
-  primaryCta: { label: "Book a Private Demo", to: "/demo" },
-  secondaryCta: { label: "Explore Our Launch Work", to: "/work" },
+    "We combine strategy, creativity, digital marketing and technology to help businesses reach the right audiences, attract customers and achieve measurable results.",
+  primaryCta: { label: "Discuss Your Project", to: "/contact" },
+  secondaryCta: { label: "Explore Our Services", to: "/services" },
   signalLabels: {
     top: ["Ideas", "Intelligence", "Action", "Growth"],
     bottom: ["A clearer", "shared", "tomorrow"]
@@ -61,7 +59,7 @@ export const activityCopy: EditorialSectionCopy & {
   eyebrow: "A different perspective",
   headline: ["More activity", "isn’t the answer"],
   accent: "Better decisions are",
-  lead: "We help you focus on what will actually move the objective — then build the launch and marketing around it.",
+  lead: "We help you focus on what will actually move the objective — then build the marketing around it.",
   cta: { label: "See our approach", to: APPROACH_HREF },
   notes: [
     "More ads",
@@ -82,7 +80,7 @@ export const activityCopy: EditorialSectionCopy & {
 export const launchStripCopy = {
   eyebrow: "Active engagement",
   heading: "Partnering on a February 2027 commercial launch",
-  lead: `Active Engagement: Partnering with a ${CLIENT_1_LABEL} on its February 2027 commercial launch.`,
+  lead: "Held until scope, readiness and disclosure are confirmed.",
   cta: { label: "See the launch work", to: "/work" }
 };
 
@@ -92,40 +90,46 @@ export const capabilitiesCopy: EditorialSectionCopy & {
   capabilities: readonly {
     name: string;
     cadence: string;
+    href: string;
     icon: CapabilityIcon;
   }[];
   payoff: string;
 } = {
   eyebrow: "What we do",
   headline: ["Five capabilities"],
-  accent: "Built around the launch",
-  lead: "Five repositioned pillars for 2027: launch strategy, AI visibility, attribution, differentiated campaigns, and founder-led trust.",
+  accent: "Built around your objective",
+  lead: "An integrated approach to marketing and communications, focused on the outcome in front of you.",
   cta: { label: "Explore all services", to: "/services" },
   capabilities: [
     {
-      name: "Go-To-Market & Commercial Launch Strategy",
-      cadence: "Position the offer. Choose the channels. Plan the first 90 days.",
+      name: "Brand and Strategy",
+      cadence: "Know who you are. Know where you win.",
+      href: "/strategy-positioning",
       icon: "compass" as const
     },
     {
-      name: "Search, Content & AI Visibility",
-      cadence: "Be found in search and cited in AI answers.",
-      icon: "search" as const
-    },
-    {
-      name: "Attribution & Commercial Performance",
-      cadence: "Know what moved, and what to do next.",
-      icon: "rise" as const
-    },
-    {
-      name: "Differentiated Campaigns",
-      cadence: "Human-led ideas, AI-assisted production.",
+      name: "Creative and Campaigns",
+      cadence: "Ideas people notice and remember",
+      href: "/services/influencer_marketing",
       icon: "bars" as const
     },
     {
-      name: "Founder-Led Organic, PR & Earned Trust",
-      cadence: "Build the audience the founder can keep.",
+      name: "Communications and Engagement",
+      cadence: "Keep the right people with you",
+      href: "/services/social_media_marketing",
+      icon: "search" as const
+    },
+    {
+      name: "Digital Visibility and Growth",
+      cadence: "Be found. Be chosen. Be measured.",
+      href: "/services/seo_and_content_marketing",
       icon: "funnel" as const
+    },
+    {
+      name: "Measurement and Insight",
+      cadence: "Know what worked. Know what next.",
+      href: "/services/marketing_analytics_and_reporting",
+      icon: "rise" as const
     }
   ],
   payoff: "Real growth builds here"
@@ -134,73 +138,95 @@ export const capabilitiesCopy: EditorialSectionCopy & {
 export const relevanceCopy: EditorialSectionCopy & {
   annotation: readonly string[];
 } = {
-  eyebrow: "Private demo suite",
+  eyebrow: "A clearer way forward",
   headline: ["Attention is easy to buy"],
   accent: "Relevance isn’t",
-  lead: "Book a live 20-minute walkthrough of the working frameworks and diagnostics, rather than a generic PDF case study.",
-  cta: { label: "Book a Private Demo", to: "/demo" },
-  annotation: ["See the", "working system"]
+  lead: "Evidence-led marketing starts with diagnostics and measurable outcomes, so the work reaches the right people with a message that matters.",
+  cta: { label: "Discuss Your Project", to: "/contact" },
+  annotation: ["Quacking good", "at standing out"]
 };
 
-export const proofCopy = {
-  eyebrow: aboutExperience.eyebrow,
-  heading: aboutExperience.heading,
-  standfirst: aboutExperience.standfirst,
-  cta: { label: "Book a Private Demo", to: "/demo" }
+export const compassCopy = {
+  eyebrow: "Free diagnostic",
+  heading: "Impact Compass",
+  lead: "A free, optional diagnostic for clarity on market, audience, competition, positioning, messaging and growth. It is not a required step, and it is distinct from any paid assessment.",
+  cta: { label: "Try Impact Compass", to: COMPASS_HREF }
 };
 
 export const growthSystemData: GrowthSystemContent = {
-  eyebrow: "One connected launch system",
-  heading: "Five capabilities. Built around the launch",
-  lead: "Launch works best when positioning, visibility, campaigns, trust and measurement operate as one system.",
-  items: capabilitiesCopy.capabilities.map((capability, index) => ({
-    index: `0${index + 1}`,
-    title: capability.name,
-    body: capability.cadence,
-    capabilities: [capability.cadence]
-  })),
+  eyebrow: "One connected growth system",
+  heading: "Five capabilities. Built around your objective",
+  lead: "Growth works best when positioning, demand, search, conversion and measurement operate as one system.",
+  items: [
+    {
+      index: "01",
+      title: "Brand and Strategy",
+      body: "Know who you are. Know where you win.",
+      capabilities: [
+        "Positioning",
+        "identity direction",
+        "audience",
+        "launch planning",
+        "Impact Compass"
+      ]
+    },
+    {
+      index: "02",
+      title: "Creative and Campaigns",
+      body: "Ideas people notice and remember",
+      capabilities: [
+        "concepts",
+        "content",
+        "campaigns",
+        "influencer partnerships"
+      ]
+    },
+    {
+      index: "03",
+      title: "Communications and Engagement",
+      body: "Keep the right people with you",
+      capabilities: [
+        "PR and earned media",
+        "thought leadership",
+        "social",
+        "email and retention"
+      ]
+    },
+    {
+      index: "04",
+      title: "Digital Visibility and Growth",
+      body: "Be found. Be chosen. Be measured.",
+      capabilities: [
+        "SEO and content",
+        "AI discovery",
+        "paid media",
+        "landing pages",
+        "leads and conversion"
+      ]
+    },
+    {
+      index: "05",
+      title: "Measurement and Insight",
+      body: "Know what worked. Know what next.",
+      capabilities: [
+        "audits",
+        "research",
+        "analytics",
+        "testing",
+        "performance reporting"
+      ]
+    }
+  ],
   cta: { label: "Explore what we do", to: "/services" }
 };
 
-export interface AiTechnologyContent {
-  eyebrow: string;
-  heading: string;
-  lead: string;
-  marks: string[];
-}
-
-export const aiTechnologyData: AiTechnologyContent = {
-  eyebrow: "AI-accelerated. Human-led.",
-  heading: "Human strategy. AI-accelerated execution. Commercial accountability",
-  lead: "Technology should make launch marketing faster, smarter and more measurable, not become the pitch.",
-  marks: [
-    "Faster insight",
-    "Smarter prioritisation",
-    "Scaled execution",
-    "Clear accountability"
-  ]
-};
-
-export const proofTeaserCopy = {
-  heading: "Proof before promises",
-  lead: "Launch work should leave evidence behind",
-  cta: { label: "Book a Private Demo", to: "/demo" }
-};
-
-export const resultsCopy = {
-  eyebrow: "Launch work",
-  heading: "Proof before promises",
-  lead: "Client strategies stay confidential. The working frameworks are shown in a private demo.",
-  cta: { label: "See launch work", to: "/work" }
-};
-
 export const finalConversionCopy = {
-  secondaryCta: { label: "Book a Private Demo", to: "/demo" },
+  secondaryCta: { label: "Discuss Your Project", to: "/contact" },
   eyebrow: "Start a conversation",
   headingLead: "Let's discuss your",
   headingEmphasis: "objectives",
   heading: "Let's discuss your objectives",
-  lead: "Tell us what you want to launch or fix. We will use the first conversation to understand the objective, the audience and whether we are the right fit.",
+  lead: "Tell us what you want to achieve. We will use the first conversation to understand the objective, the audience and whether we are the right fit.",
   closing:
     "No generic proposal. No recommendation before we understand what you are trying to achieve."
 };

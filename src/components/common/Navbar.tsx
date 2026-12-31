@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "../feature";
 import { navCta, primaryNav } from "@/data/navigation";
+import { siteConfig } from "@/config/site";
 import { IoIosArrowDown } from "react-icons/io";
 
 export default function Navbar() {
@@ -35,7 +36,7 @@ export default function Navbar() {
       <Container className='main'>
         <div className='main_nav'>
           <nav className='site-nav'>
-            <Link href='/' aria-label='Nuveni Agency home'>
+            <Link href='/' aria-label={`${siteConfig.agencyName} home`}>
               <BrandLogo className='site-nav__logo' />
             </Link>
             <div>

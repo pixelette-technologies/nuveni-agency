@@ -1,4 +1,5 @@
 import { navCta } from "@/data/navigation";
+import { paidMediaAndPpc } from "@/data/services/specialist/demandPerformance";
 
 // Locked Paid Media & PPC copy (22 Nov 2026 handoff).
 // Meta stays the existing specialist title and description.
@@ -8,9 +9,8 @@ import { navCta } from "@/data/navigation";
 // the service and do not promise a result.
 
 export const paidMediaMeta = {
-  title: "Paid Media & PPC | Nuveni Agency",
-  description:
-    "Paid search, paid social and performance campaigns across the platforms your audience uses, built to test what works and put budget behind evidence."
+  title: paidMediaAndPpc.meta.title,
+  description: paidMediaAndPpc.meta.description
 };
 
 export const paidMediaContent = {
@@ -65,7 +65,7 @@ export const paidMediaContent = {
   close: {
     heading: "Have a campaign objective in mind?",
     lead: "Tell us what you're aiming to achieve and we'll shape the right paid media approach.",
-    cta: { label: "Discuss your project", href: navCta.to }
+    cta: { label: "Discuss Your Project", href: navCta.to }
   },
   faqs: {
     heading: "Useful questions",
