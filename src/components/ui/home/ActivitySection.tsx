@@ -78,7 +78,7 @@ export default function ActivitySection() {
                 </Link>
               </p>
             </div>
-            <MotionPauseControl />
+            {/* <MotionPauseControl /> */}
           </div>
           <div className='decide__art'>
             <div className='decide__stack'>
