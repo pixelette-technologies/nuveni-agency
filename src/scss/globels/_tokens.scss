@@ -81,6 +81,11 @@
 
   --color-panel-a: #2c0714;
   --color-panel-b: #1e1014;
+  // Homepage revamp scrolled header pill, 1 Jan 2027. Near-black so the
+  // inverse wordmark and light links sit on a bar that reads as chrome,
+  // distinct from the burgundy footer.
+  --color-header-pill: #141014;
+  --color-header-scrim: rgb(251 246 245 / 0.92);
   --color-panel-border: #4a1a2a;
   --color-panel-text: #fbf6f5;
   --color-panel-muted: #f2d7df;
@@ -306,6 +311,9 @@
   // --- Container --------------------------------------------------------
   // 1160px maximum, 20px gutters. Nothing on the site is wider.
   --container-wrap: 1160px;
+  // Homepage revamp container and section inset, 1 Jan 2027.
+  --container-home: 1180px;
+  --home-gutter: clamp(1.4rem, 4.5vw, 4.5rem);
 
   // --- Fluid type scale -------------------------------------------------
   // Interpolated between 390px and 1440px, the two widths the pattern guide

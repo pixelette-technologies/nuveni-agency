@@ -1,11 +1,11 @@
 import BrandLogo from "./BrandLogo";
-import { Heading, Text } from "../feature";
-import Container from "./Container";
 import ManageCookies from "./ManageCookies";
+import FooterContactLink from "./FooterContactLink";
 import Link from "next/link";
 import { company } from "@/data/company";
 import { footerCapabilityGroups } from "@/data/navigation";
 import { COOKIE_POLICY_HREF, PRIVACY_HREF } from "@/data/legal";
+import { finalConversionCopy } from "@/data/home";
 import { hasApprovedDemo, publicLegalFacts, publicSocialLinks, siteConfig } from "@/config/site";
 import { FaInstagram, FaLinkedinIn } from "react-icons/fa";
 
@@ -15,17 +15,17 @@ export default function Footer() {
 
   return (
     <footer className='site-footer footer'>
-      <Container className='main'>
-        <div className='footerGrid'>
+      <div className='site-footer__inner'>
+        <div className='footer-grid'>
           <div className='footerBrand'>
             <span className='footerBrand__logo' role='img' aria-label={company.name}>
               <BrandLogo variant='footer' />
             </span>
-            <Text className='small'>
+            <p>
               A marketing and communications agency combining strategy,
               creativity, digital marketing and technology to help businesses
               grow.
-            </Text>
+            </p>
             {publicSocialLinks().length > 0 ? (
               <div className='footerSocial'>
                 {publicSocialLinks().map(link => (
@@ -44,77 +44,63 @@ export default function Footer() {
           </div>
 
           <div>
-            <Heading className='eyebrow' level={2}>
-              Services
-            </Heading>
-            <ul className='footerList'>
+            <h2>Services</h2>
+            <ul>
               {footerCapabilityGroups.map(group => (
                 <li key={group.href}>
-                  <Link href={group.href} className='flink small'>
-                    {group.name}
-                  </Link>
+                  <Link href={group.href}>{group.name}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <Heading className='eyebrow' level={2}>
-              Company
-            </Heading>
-            <ul className='footerList'>
+            <h2>Company</h2>
+            <ul>
               <li>
-                <Link href='/about' className='flink small'>
-                  About
-                </Link>
+                <Link href='/about'>About</Link>
               </li>
               <li>
-                <Link href='/sectors' className='flink small'>
-                  Sectors
-                </Link>
+                <Link href='/sectors'>Sectors</Link>
               </li>
               <li>
-                <Link href='/work' className='flink small'>
-                  Work &amp; Demos
-                </Link>
+                <Link href='/work'>Work &amp; Demos</Link>
               </li>
               {showPrivateDemo ? (
                 <li>
-                  <Link href='/demo' className='flink small'>
-                    Private Demo
-                  </Link>
+                  <Link href='/demo'>Private Demo</Link>
                 </li>
               ) : null}
               <li>
-                <Link href='/contact' className='flink small'>
-                  Contact
-                </Link>
+                <Link href='/contact'>Contact</Link>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className='footerLegal'>
-          <ul className='footerList footerLegal__links'>
+        <div className='footer-cta'>
+          <div>
+            <p className='footer-cta__title'>{finalConversionCopy.heading}</p>
+            <p>{finalConversionCopy.lead}</p>
+          </div>
+          <FooterContactLink />
+        </div>
+
+        <div className='footer-legal'>
+          <ul>
             <li>
-              <Link href={PRIVACY_HREF} className='flink small'>
-                Privacy
-              </Link>
+              <Link href={PRIVACY_HREF}>Privacy</Link>
             </li>
             <li>
-              <Link href={COOKIE_POLICY_HREF} className='flink small'>
-                Cookies
-              </Link>
+              <Link href={COOKIE_POLICY_HREF}>Cookies</Link>
             </li>
             <li>
-              <Link href='/accessibility' className='flink small'>
-                Accessibility
-              </Link>
+              <Link href='/accessibility'>Accessibility</Link>
             </li>
             <li>
               <ManageCookies
                 label='Privacy choices'
-                className='flink small footerList__button'
+                className='footerList__button'
               />
             </li>
           </ul>
@@ -132,7 +118,7 @@ export default function Footer() {
             </p>
           ) : null}
         </div>
-      </Container>
+      </div>
     </footer>
   );
 }

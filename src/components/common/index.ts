@@ -1,5 +1,6 @@
 export { default as Navbar } from "./Navbar";
 export { default as Footer } from "./Footer";
+export { default as FooterContactLink } from "./FooterContactLink";
 export { default as Container } from "./Container";
 export { default as ServiceCloseBand } from "./ServiceCloseBand";
 export { default as ContactSection } from "./ContactSection";

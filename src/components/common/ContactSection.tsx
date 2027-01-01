@@ -29,6 +29,8 @@ interface ContactSectionProps {
   eyebrow?: string;
   /** Anchor for in-page links to the form ("#enquiry"). */
   id?: string;
+  /** Homepage close uses the burgundy revamp layout. Other pages keep the light band. */
+  tone?: "default" | "home";
   /** False where this section's own heading already says what the form's
    *  intro says. The form opens on "Start here / Tell us what needs to grow."
    *  and a section headed with the same line would print it twice, side by
@@ -47,6 +49,7 @@ const ContactSection: FC<ContactSectionProps> = ({
   headingLevel = 2,
   eyebrow,
   id,
+  tone = "default",
   formIntro = true
 }) => {
   const HeadingTag = headingLevel === 1 ? "h1" : "h2";
@@ -54,7 +57,29 @@ const ContactSection: FC<ContactSectionProps> = ({
   const emphasized = Boolean(headingLead && headingEmphasis);
 
   return (
-    <div className='band-closing' id={id}>
+    <div className={tone === "home" ? "home-close" : "band-closing"} id={id}>
+      {tone === "home" ? (
+        <div className='home-wrap home-close__grid'>
+          <section>
+            {eyebrow && <Text className='eyebrow'>{eyebrow}</Text>}
+            {emphasized ? (
+              <HeadingTag className='home-display'>
+                {headingLead} <em>{headingEmphasis}</em>
+              </HeadingTag>
+            ) : heading ? (
+              <HeadingTag
+                className='home-display'
+                dangerouslySetInnerHTML={{ __html: heading }}
+              />
+            ) : null}
+            {text && <Text className='home-lead'>{text}</Text>}
+            {closing && <Text>{closing}</Text>}
+          </section>
+          <div>
+            <ContactUsForm showIntro={formIntro} />
+          </div>
+        </div>
+      ) : (
       <Container className='main'>
         <section className='contactUsSection'>
           <section>
@@ -99,6 +124,7 @@ const ContactSection: FC<ContactSectionProps> = ({
           </div>
         </section>
       </Container>
+      )}
     </div>
   );
 };

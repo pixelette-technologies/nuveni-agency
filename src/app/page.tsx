@@ -1,5 +1,6 @@
 import {
   HomeHero,
+  HomeMarquees,
   ActivitySection,
   CapabilitiesSection,
   CompassCallout,
@@ -29,15 +30,19 @@ export default function Home() {
   return (
     <>
       <HomeHero />
+      <HomeMarquees />
       <ActivitySection />
       <CapabilitiesSection />
       <CompassCallout />
       <RelevanceSection />
       <ContactSection
+        id='contact'
+        tone='home'
         eyebrow={finalConversionCopy.eyebrow}
         headingLead={finalConversionCopy.headingLead}
         headingEmphasis={finalConversionCopy.headingEmphasis}
         text={finalConversionCopy.lead}
+        closing={finalConversionCopy.closing}
       />
     </>
   );

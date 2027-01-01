@@ -1,25 +1,32 @@
-import { Container } from "@/components/common";
+import Link from "next/link";
 import { relevanceCopy } from "@/data/home";
 import DuckPond from "./DuckPond";
-import EditorialCopy from "./EditorialCopy";
-import HomeSceneReveal from "./HomeSceneReveal";
 
 export default function RelevanceSection() {
   return (
-    <HomeSceneReveal
-      className='homeScene homeScene--relevance'
-      labelledBy='relevance-title'
+    <section
+      className='home-scene home-scene--flip'
+      id='relevance'
+      aria-labelledby='relevance-title'
     >
-      <div className='homeScene__art'>
+      <div className='home-scene__art'>
         <DuckPond annotation={relevanceCopy.annotation} />
       </div>
-      <div className='homeScene__body'>
-        <Container className='main'>
-          <div className='homeScene__inner'>
-            <EditorialCopy copy={relevanceCopy} titleId='relevance-title' />
-          </div>
-        </Container>
+      <div className='home-scene__body'>
+        <div>
+          <p className='eyebrow'>{relevanceCopy.eyebrow}</p>
+          <h2 className='home-display' id='relevance-title'>
+            Attention is easy to buy <em>Relevance isn’t</em>
+          </h2>
+          <p className='home-lead'>{relevanceCopy.lead}</p>
+          <p>
+            <Link href={relevanceCopy.cta.to} className='btn btn--pill'>
+              {relevanceCopy.cta.label}
+              <span aria-hidden='true'>→</span>
+            </Link>
+          </p>
+        </div>
       </div>
-    </HomeSceneReveal>
+    </section>
   );
 }

@@ -108,7 +108,8 @@
 // --- Phone: the pond is its own row; crop keeps the pink duck --------------------
 
 @media (max-width: 899px) {
-  .homeScene--relevance .homeScene__art {
+  .homeScene--relevance .homeScene__art,
+  .home-scene .home-scene__art {
     min-height: 16rem;
   }
 

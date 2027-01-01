@@ -29,7 +29,7 @@ export const heroCopy = {
   support:
     "We combine strategy, creativity, digital marketing and technology to help businesses reach the right audiences, attract customers and achieve measurable results.",
   primaryCta: { label: "Discuss Your Project", to: "/contact" },
-  secondaryCta: { label: "Explore Our Services", to: "/services" },
+  secondaryCta: { label: "Explore Our Services", to: "#capabilities" },
   signalLabels: {
     top: ["Ideas", "Intelligence", "Action", "Growth"],
     bottom: ["A clearer", "shared", "tomorrow"]
@@ -54,19 +54,21 @@ export interface EditorialSectionCopy {
 
 export const activityCopy: EditorialSectionCopy & {
   notes: readonly string[];
+  answer: string;
+  answerSub: string;
   clearerPath: string;
 } = {
   eyebrow: "A different perspective",
   headline: ["More activity", "isn’t the answer"],
   accent: "Better decisions are",
   lead: "We help you focus on what will actually move the objective — then build the marketing around it.",
-  cta: { label: "See our approach", to: APPROACH_HREF },
+  cta: { label: "See our approach", to: "#capabilities" },
   notes: [
     "More ads",
     "More emails",
+    "More content",
     "More posts",
     "More meetings",
-    "More content",
     "More traffic",
     "More channels",
     "More leads",
@@ -74,8 +76,15 @@ export const activityCopy: EditorialSectionCopy & {
     "More tools",
     "More reports"
   ],
+  answer: "The objective",
+  answerSub: "then the marketing around it",
   clearerPath: "A clearer path"
 };
+
+export const homeMarqueeRows = [
+  ["Brand and Strategy", "Communications and Engagement", "Measurement and Insight"],
+  ["Creative and Campaigns", "Digital Visibility and Growth"]
+] as const;
 
 export const launchStripCopy = {
   eyebrow: "Active engagement",
@@ -92,6 +101,7 @@ export const capabilitiesCopy: EditorialSectionCopy & {
     cadence: string;
     href: string;
     icon: CapabilityIcon;
+    items: readonly string[];
   }[];
   payoff: string;
 } = {
@@ -105,31 +115,53 @@ export const capabilitiesCopy: EditorialSectionCopy & {
       name: "Brand and Strategy",
       cadence: "Know who you are. Know where you win.",
       href: "/strategy-positioning",
-      icon: "compass" as const
+      icon: "compass" as const,
+      items: [
+        "Positioning",
+        "Identity direction",
+        "Audience",
+        "Launch planning",
+        "Impact Compass"
+      ]
     },
     {
       name: "Creative and Campaigns",
       cadence: "Ideas people notice and remember",
       href: "/services/influencer_marketing",
-      icon: "bars" as const
+      icon: "bars" as const,
+      items: ["Concepts", "Content", "Campaigns", "Influencer partnerships"]
     },
     {
       name: "Communications and Engagement",
       cadence: "Keep the right people with you",
       href: "/services/social_media_marketing",
-      icon: "search" as const
+      icon: "search" as const,
+      items: [
+        "PR and earned media",
+        "Thought leadership",
+        "Social",
+        "Email and retention"
+      ]
     },
     {
       name: "Digital Visibility and Growth",
       cadence: "Be found. Be chosen. Be measured.",
       href: "/services/seo_and_content_marketing",
-      icon: "funnel" as const
+      icon: "funnel" as const,
+      items: [
+        "SEO and content",
+        "AI discovery",
+        "Paid media",
+        "Landing pages",
+        "Leads and conversion"
+      ]
     },
     {
       name: "Measurement and Insight",
       cadence: "Know what worked. Know what next.",
       href: "/services/marketing_analytics_and_reporting",
-      icon: "rise" as const
+      icon: "rise" as const,
+      items: ["Audits", "Research", "Analytics", "Testing", "Performance reporting"]
     }
   ],
   payoff: "Real growth builds here"
@@ -152,6 +184,51 @@ export const compassCopy = {
   lead: "A free, optional diagnostic for clarity on market, audience, competition, positioning, messaging and growth. It is not a required step, and it is distinct from any paid assessment.",
   cta: { label: "Try Impact Compass", to: COMPASS_HREF }
 };
+
+export const compassCards = [
+  {
+    index: "01",
+    name: "Market",
+    imperative: "Understand where you are competing.",
+    description:
+      "Category, market dynamics, commercial opportunity and changing customer expectations."
+  },
+  {
+    index: "02",
+    name: "Audience",
+    imperative: "Define who matters most.",
+    description:
+      "Ideal customers, decision-makers, buying triggers, needs and objections."
+  },
+  {
+    index: "03",
+    name: "Competition",
+    imperative: "Understand the alternatives.",
+    description:
+      "Direct competitors, indirect alternatives, positioning patterns and market whitespace."
+  },
+  {
+    index: "04",
+    name: "Positioning",
+    imperative: "Define why you should be chosen.",
+    description:
+      "Differentiation, value proposition, proof and reasons to believe."
+  },
+  {
+    index: "05",
+    name: "Messaging",
+    imperative: "Turn positioning into communication.",
+    description:
+      "Core narrative, messaging hierarchy and audience-specific communication."
+  },
+  {
+    index: "06",
+    name: "Growth",
+    imperative: "Turn clarity into action.",
+    description:
+      "Marketing priorities, channels, objectives and a practical route forward."
+  }
+] as const;
 
 export const growthSystemData: GrowthSystemContent = {
   eyebrow: "One connected growth system",
